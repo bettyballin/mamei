@@ -6,8 +6,8 @@ Design auf Basis von Design 3 (hell) und Design 4 (dunkel), Schieferblau, Montse
 ## Struktur
 
 ```
-index.html          Startseite (Hero, Leistungen, Details, Ablauf, Über uns, Termin, FAQ, Kontakt)
-services.html       Services & Preise (Preisliste aus der alten Services-Seite)
+index.html          Startseite (Hero, Termin & Kontaktformular, Leistungen, Details, Ablauf, Über uns, FAQ, Kontakt, Folge uns)
+services.html       Services & Preise – derzeit ausgeblendet, wird nur mit `SERVICES_LIVE = True` gebaut (siehe unten)
 baumontage.html     Unterseite Baumontage mit Anfrageformular
 impressum.html      Impressum
 datenschutz.html    Datenschutzerklärung
@@ -30,7 +30,7 @@ assets/img/             Bilder, Favicons, OG-Bild
 4. Postfach anlegen oder prüfen: `kontakt.php` sendet von `website@mamei.de`. Entweder dieses Postfach anlegen
    (kann eine reine Weiterleitung sein) oder `$ABSENDER` in `kontakt.php` auf `info@mamei.de` ändern.
    Im KAS unter „E-Mail“ den SPF-Eintrag der Domain prüfen, damit Formular-Mails nicht im Spam landen.
-5. Formular testen: Terminformular und Baumontage-Anfrage einmal absenden, Mail muss bei info@ ankommen.
+5. Formulare testen: Kontaktformular (Startseite) und Baumontage-Anfrage einmal absenden, Mail muss bei info@ ankommen.
 6. Das Log `kontakt.log` (nur Zeitstempel und Status, keine Inhalte) wird per .htaccess vor Zugriff geschützt.
    Wer kein Log will: in `kontakt.php` `$LOG_DATEI = '';` setzen.
 
@@ -41,17 +41,23 @@ Die Hero-Überschrift stammt aus dem Mockup; die Seite duzt weiterhin (das Mocku
 
 ## Termin-Button
 
-Alle „Termin vereinbaren“-Buttons führen auf den Abschnitt `#termin` mit Telefon, E-Mail und Terminformular.
-Soll später ein Buchungstool verlinkt werden: in `build.py` `BOOKING` ändern und neu bauen.
+Die „Termin buchen“-Buttons führen ins Telekom-Buchungsportal (`BOOKING_PORTAL` in `build.py`). Im Abschnitt `#termin`
+stehen daneben Telefon, E-Mail, Adresse und das Kontaktformular (`#kontaktformular`) – für Terminwünsche und andere Anliegen.
 
 ## Mit Vanessa abstimmen, bevor es live geht
 
 - **Baumontage**: Leistungen, Zielgruppen und FAQ sind ein Vorschlag auf Basis typischer Montagearbeiten eines
   Telekom-Partners. Bitte mit dem tatsächlichen Angebot abgleichen.
-- **Services & Preise** (`services.html`, Daten in `build.py` unter `PRICES`): Preise stammen von der alten
-  Shop-Seite mamei.de/services. Prüfen, ob sie aktuell sind, ob die Tarifberatung wirklich „ab 0,99 €“ kostet
-  (oder kostenlos ist) und ob es das Leihhandy noch gibt. Alte URL `/services/` per `.htaccess` auf `services.html` weiterleiten.
-- **FAQ auf der Startseite**: Antworten sind allgemein gehalten, aber bitte gegenlesen (z. B. Geschäftskunden, Reparaturumfang).
+- **Services & Preise** (`services.html`, Daten in `build.py` unter `PRICES`): derzeit ausgeblendet
+  (`SERVICES_LIVE = False`), weil die Preise aus dem alten Brodos-Shop nicht mehr aktuell sind. Sobald die aktuelle
+  Preisliste da ist: `PRICES` anpassen, `SERVICES_LIVE = True` setzen, `services.html` wieder in `sitemap.xml`
+  eintragen und neu bauen – Menü, Footer und Hero-Leiste verlinken die Seite dann automatisch.
+  Bis dahin die alte URL `/services/` per `.htaccess` auf die Startseite weiterleiten (nicht auf `services.html`).
+- **Reparatur**: MAMEI repariert nicht selbst im Laden, sondern schickt Geräte an eine Partnerwerkstatt. Reparatur steht
+  deshalb nur am Rand (Karte „Service & Einrichtung“, FAQ) und nicht als eigene Leistung.
+- **WhatsApp-Kanal**: Link in `build.py` unter `WHATSAPP_CHANNEL` eintragen und neu bauen. Dann erscheinen der Button im
+  Bereich „Folge uns“, das Symbol im Footer (nur Desktop) und der Hinweis in der Datenschutzerklärung automatisch.
+- **FAQ auf der Startseite**: Antworten sind allgemein gehalten, aber bitte gegenlesen (z. B. Geschäftskunden, Ablauf bei Reparaturen).
 - **Leistungslisten**: insbesondere „Fernsehen über das Internet“, „Datensicherung“, „Geschäftskundenlösungen“ – nur stehen lassen, was angeboten wird.
 - **Impressum**: Registergericht (Amtsgericht Fulda), HRB 7581 und USt-ID DE 165600415 stammen von der alten Website;
   auf Aktualität prüfen. Verantwortlich nach § 18 MStV ist derzeit Vanessa Meiß eingetragen.

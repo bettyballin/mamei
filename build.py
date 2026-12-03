@@ -15,6 +15,14 @@ WHATSAPP = "https://wa.me/496654918600?text=Hallo%20MAMEI%2C%20ich%20habe%20eine
 FACEBOOK = "https://www.facebook.com/mameielektronik"
 INSTAGRAM = "https://www.instagram.com/mameielektronik/"
 WA_DISPLAY = "06654 918600"
+# WhatsApp-Kanal: Link aus WhatsApp kopieren (Kanal öffnen → Kanalname antippen → „Link kopieren“),
+# Form https://whatsapp.com/channel/… Solange leer, zeigt der Bereich „Folge uns“ nur Facebook und Instagram.
+WHATSAPP_CHANNEL = ""
+# Seite „Services & Preise“ (services.html): Die Preise in PRICES stammen aus dem alten Brodos-Shop und sind
+# nicht aktuell. Erst auf True setzen, wenn die aktuelle Preisliste eingetragen ist – dann wird die Seite
+# gebaut und in Menü, Footer und Hero-Leiste verlinkt (zusätzlich wieder in sitemap.xml eintragen).
+SERVICES_LIVE = False
+SERVICES_HREF = "services.html" if SERVICES_LIVE else "#leistungen"
 BOOKING = BOOKING_PORTAL
 EXT = 'target="_blank" rel="noopener noreferrer"'
 
@@ -35,6 +43,7 @@ I = {
  "care": '<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(7.4 .4) scale(.47)"><circle cx="12" cy="12" r="3" vector-effect="non-scaling-stroke"/><path vector-effect="non-scaling-stroke" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g><path d="M2.5 15h3.2l4.6 1.4h3.2a1.4 1.4 0 0 1 0 2.8H9.8"/><path d="M5.7 20.2l2.6 1h6.2l6.3-4.3a1.5 1.5 0 0 0-1.9-2.3l-3.6 2.3"/></svg>',
  "facebook": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.6 1.6-1.6h1.7V3.9a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.2H7.4v3.2h2.7v8z"/></svg>',
  "instagram": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>',
+ "helmet": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5h18a1 1 0 0 1 1 1v.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M4.5 17.5V14a7.5 7.5 0 0 1 5-7.1M19.5 17.5V14a7.5 7.5 0 0 0-5-7.1"/><path d="M9.5 11V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V11"/></svg>',
  "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 }
 
@@ -73,6 +82,8 @@ def header(current=""):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{href}"{cur}>{label}</a>'
+    svc_nav = nav("services.html", "Services", "services") if SERVICES_LIVE else nav("index.html#service", "Service", "service")
+    svc_mobile = '\n      <a href="services.html">Services &amp; Preise</a>' if SERVICES_LIVE else ""
     return f"""  <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="MAMEI Elektronik – Startseite">
@@ -89,7 +100,7 @@ def header(current=""):
       <nav class="desktop-nav" aria-label="Hauptnavigation">
         {nav("index.html#mobilfunk", "Mobilfunk", "mobilfunk")}
         {nav("index.html#internet", "Internet", "internet")}
-        {nav("services.html", "Services", "services")}
+        {svc_nav}
         {nav("baumontage.html", "Baumontage", "baumontage")}
         {nav("index.html#ueber-uns", "Über uns", "ueber")}
         {nav("index.html#kontakt", "Kontakt", "kontakt")}
@@ -101,8 +112,7 @@ def header(current=""):
       </div>
     </div>
     <nav class="mobile-menu wrap" id="mobileMenu" aria-label="Mobile Navigation">
-      <a href="index.html#leistungen">Leistungen</a>
-      <a href="services.html">Services &amp; Preise</a>
+      <a href="index.html#leistungen">Leistungen</a>{svc_mobile}
       <a href="baumontage.html">Baumontage</a>
       <a href="index.html#ueber-uns">Über uns</a>
       <a href="{BOOKING}" {EXT}>Online Termin buchen ↗</a>
@@ -115,6 +125,9 @@ def header(current=""):
 """
 
 def footer():
+    svc_link = '\n        <a href="services.html">Services &amp; Preise</a>' if SERVICES_LIVE else ""
+    channel = (f'\n        <a class="social-wa" href="{WHATSAPP_CHANNEL}" {EXT} aria-label="WhatsApp-Kanal von MAMEI Elektronik" title="WhatsApp-Kanal">{I["whatsapp"]}</a>'
+               if WHATSAPP_CHANNEL else "")
     return f"""  </main>
 
   <footer class="site-footer wrap">
@@ -124,14 +137,13 @@ def footer():
     </div>
     <div class="footer-bottom">
       <nav class="footer-links" aria-label="Footer">
-        <a href="index.html#kontakt">Öffnungszeiten</a>
-        <a href="index.html#kontakt">Anfahrt</a>
-        <a href="services.html">Services &amp; Preise</a>
-        <a href="baumontage.html">Baumontage</a>
+        <a class="footer-desktop" href="index.html#kontakt">Öffnungszeiten</a>
+        <a class="footer-desktop" href="index.html#kontakt">Anfahrt</a>{svc_link}
+        <a class="footer-desktop" href="baumontage.html">Baumontage</a>
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
-      <div class="footer-social">
+      <div class="footer-social">{channel}
         <a class="social-fb" href="{FACEBOOK}" {EXT} aria-label="MAMEI Elektronik auf Facebook" title="Facebook">{I["facebook"]}</a>
         <a class="social-ig" href="{INSTAGRAM}" {EXT} aria-label="MAMEI Elektronik auf Instagram" title="Instagram">{I["instagram"]}</a>
       </div>
@@ -156,7 +168,7 @@ def form(kind, note):
         extra = """
           <label>Worum geht es?
             <select name="thema">
-              <option>Mobilfunk &amp; Tarife</option><option>Internet &amp; Glasfaser</option><option>Reparatur</option>
+              <option>Mobilfunk &amp; Tarife</option><option>Internet &amp; Glasfaser</option><option>Hardware</option>
               <option>Smart Home</option><option>Baumontage</option><option>Etwas anderes</option>
             </select>
           </label>
@@ -175,11 +187,13 @@ def form(kind, note):
           <label>Ort des Objekts <span class="optional">(optional)</span>
             <input type="text" name="wunschtermin" placeholder="z. B. Gersfeld, Neubau EFH" autocomplete="off">
           </label>"""
+    form_id = ' id="kontaktformular"' if kind == "termin" else ""
+    title = '\n          <p class="eyebrow">Kontaktformular</p>' if kind == "termin" else ""
     return f"""
-        <form class="panel" action="kontakt.php" method="post" data-validate novalidate>
+        <form class="panel"{form_id} action="kontakt.php" method="post" data-validate novalidate>
           <input type="hidden" name="art" value="{kind}">
           <input type="hidden" name="ts" value="">
-          <div class="hp" aria-hidden="true"><label>Firma <input type="text" name="firma" tabindex="-1" autocomplete="off"></label></div>
+          <div class="hp" aria-hidden="true"><label>Firma <input type="text" name="firma" tabindex="-1" autocomplete="off"></label></div>{title}
           <p class="form-note">{note}</p>
           <div class="form-row">
             <label>Dein Name <span class="req" aria-hidden="true">*</span><input type="text" name="name" required autocomplete="name" maxlength="120"></label>
@@ -196,14 +210,14 @@ def form(kind, note):
             <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Hinweise dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
           </label>
           <p class="form-error" role="alert" aria-live="polite"></p>
-          <button class="button button-primary" type="submit">Terminwunsch senden</button>
+          <button class="button button-primary" type="submit">Anfrage senden</button>
           <p class="form-note"><span class="req">*</span> Pflichtfeld. Wir melden uns in der Regel innerhalb eines Werktags. Kein Newsletter, keine Weitergabe.</p>
         </form>"""
 
 LD = """  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ElectronicsStore","@id":"https://mamei.de/#store","name":"MAMEI Elektronik GmbH","url":"https://mamei.de/",
    "image":"https://mamei.de/assets/img/team.jpg","logo":"https://mamei.de/assets/img/mamei-maennchen.png","telephone":"+49 6654 918600","email":"info@mamei.de","foundingDate":"1994",
-   "description":"Telekom Partner Shop in Gersfeld (Rhön): Mobilfunk, Internet & Glasfaser, Reparatur, Smart Home und Baumontage. Persönliche Beratung seit 1994.",
+   "description":"Telekom Partner Shop in Gersfeld (Rhön): Mobilfunk, Internet & Glasfaser, Smart Home und Baumontage. Persönliche Beratung seit 1994.",
    "address":{"@type":"PostalAddress","streetAddress":"Ursinusstr. 13","postalCode":"36129","addressLocality":"Gersfeld (Rhön)","addressRegion":"Hessen","addressCountry":"DE"},
    "openingHoursSpecification":[
      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Friday"],"opens":"10:00","closes":"12:00"},
@@ -223,11 +237,19 @@ HOURS_HTML = """
               <div data-day="6">Samstag</div><div>10:00 – 13:00 Uhr</div>
             </div>"""
 
+# Bereich „Folge uns“ auf der Startseite: mit WhatsApp-Kanal, sobald WHATSAPP_CHANNEL gesetzt ist.
+if WHATSAPP_CHANNEL:
+    FOLLOW_TEXT = "Aktuelle Angebote und Aktionen bekommst du direkt aufs Handy – in unserem WhatsApp-Kanal. Oder folge uns auf Facebook und Instagram."
+    FOLLOW_CHANNEL_BTN = f'\n            <a class="button button-primary social-wa" href="{WHATSAPP_CHANNEL}" {EXT}>{I["whatsapp"]} WhatsApp-Kanal abonnieren</a>'
+else:
+    FOLLOW_TEXT = "Aktuelle Angebote und Aktionen findest du auf unseren Seiten bei Facebook und Instagram."
+    FOLLOW_CHANNEL_BTN = ""
+
 INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">Dein Telekom Partner Shop in Gersfeld</p>
           <h1 id="hero-title">Handys, Tarife und persönliche Beratung <span class="highlight">– direkt vor Ort.</span></h1>
-          <p class="hero-copy">Wir nehmen uns Zeit für dich. Zuverlässige Reparaturen und persönliche Beratung ohne Wartezeit - bei MAMEI Elektronik in Gersfeld.</p>
+          <p class="hero-copy">Wir nehmen uns Zeit für dich. Persönliche Beratung und zuverlässiger Service ohne Wartezeit - bei MAMEI Elektronik in Gersfeld.</p>
           <div class="hero-actions">
             <a class="button button-primary button-pulse" href="{BOOKING}" {EXT}>{I["cal"]} Jetzt online Termin buchen</a>
           </div>
@@ -248,8 +270,8 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         <nav class="hero-services" aria-label="Unsere Services">
           <a href="#mobilfunk"><span class="hero-service-icon">{I["mobile"]}</span><span>Mobilfunk</span></a>
           <a href="#internet"><span class="hero-service-icon">{I["router"]}</span><span>Internet &amp;<br>Festnetz</span></a>
-          <a href="#reparatur"><span class="hero-service-icon">{I["repair"]}</span><span>Reparatur</span></a>
-          <a href="services.html"><span class="hero-service-icon">{I["care"]}</span><span>Weitere<br>Services</span></a>
+          <a href="baumontage.html"><span class="hero-service-icon">{I["helmet"]}</span><span>Baumontage</span></a>
+          <a href="{SERVICES_HREF}"><span class="hero-service-icon">{I["care"]}</span><span>Weitere<br>Services</span></a>
         </nav>
       </section>
 
@@ -266,7 +288,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
               <a href="#kontakt">{I["pin"]}<span>Ursinusstr. 13, 36129 Gersfeld<small>Oder einfach vorbeikommen</small></span></a>
             </div>
           </div>
-{form("termin", "Keinen passenden Slot gefunden? Schreibe uns deinen Terminwunsch über das Kontaktformular – wir rufen zurück und bestätigen.")}
+{form("termin", "Keinen passenden Slot gefunden oder ein anderes Anliegen? Schreibe uns deinen Terminwunsch oder dein Anliegen – wir rufen zurück.")}
         </div>
       </section>
 
@@ -281,16 +303,16 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
             <div class="service-icon" aria-hidden="true">{I["wifi"]}</div>
             <h2>Internet</h2><p>DSL, Glasfaser &amp; WLAN</p><span class="text-link">Entdecken ↗</span>
           </a>
-          <a class="service-card" href="#reparatur">
+          <a class="service-card" href="#service">
             <div class="service-icon" aria-hidden="true">{I["tool"]}</div>
-            <h2>Reparatur</h2><p>Hilfe für deine Geräte</p><span class="text-link">Service ansehen ↗</span>
+            <h2>Service</h2><p>Einrichtung &amp; Hilfe</p><span class="text-link">Service ansehen ↗</span>
           </a>
           <a class="service-card" href="#smarthome">
             <div class="service-icon" aria-hidden="true">{I["home"]}</div>
             <h2>Smart Home</h2><p>Eingerichtet &amp; erklärt</p><span class="text-link">Entdecken ↗</span>
           </a>
           <a class="service-card wide" href="baumontage.html">
-            <div class="service-icon" aria-hidden="true">{I["hammer"]}</div>
+            <div class="service-icon" aria-hidden="true">{I["helmet"]}</div>
             <div><h2>Baumontage <span class="tag">Neu</span></h2><p>Glasfaser, Netzwerk, WLAN und Smart Home gleich beim Bau mitdenken – wir montieren vor Ort.</p></div>
             <span class="text-link">Mehr erfahren ↗</span>
           </a>
@@ -331,12 +353,12 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
               <ul><li>Verfügbarkeitscheck für DSL und Glasfaser</li><li>Anschluss, Anbieterwechsel und Umzug</li><li>Router-Einrichtung und WLAN-Optimierung</li><li>Fernsehen über das Internet</li><li>Hilfe, wenn es mal nicht läuft</li></ul>
             </div>
           </article>
-          <article class="detail-card" id="reparatur">
+          <article class="detail-card" id="service">
             <div class="service-icon" aria-hidden="true">{I["tool"]}</div>
             <div>
-              <h3>Reparatur</h3>
-              <p>Display kaputt, Akku schlapp, Ladebuchse wackelig? Wir schauen uns das Gerät direkt an und sagen dir vorher, was es kostet und wie lange es dauert.</p>
-              <ul><li>Display- und Akkutausch</li><li>Ladebuchse, Lautsprecher, Kamera</li><li>Kostenvoranschlag vor jeder Reparatur</li><li>Datensicherung und Einrichtung des neuen Geräts</li><li>Ehrliche Einschätzung: Reparieren oder lieber neu?</li></ul>
+              <h3>Service &amp; Einrichtung</h3>
+              <p>Neues Gerät, Datenumzug oder ein Handy, das nicht mehr will? Wir richten ein, helfen weiter und kümmern uns darum, wenn etwas repariert werden muss.</p>
+              <ul><li>Einrichtung neuer Geräte direkt im Laden</li><li>Datenübertragung vom alten aufs neue Gerät</li><li>Zubehör, Hüllen und Schutzfolien</li><li>Hilfe, wenn mit Handy oder Tarif etwas nicht stimmt</li><li>Reparaturen über unsere Partnerwerkstatt – wir schicken dein Gerät für dich ein</li></ul>
             </div>
           </article>
           <article class="detail-card" id="smarthome">
@@ -355,7 +377,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         <div class="steps">
           <div class="step"><div class="step-num">1</div><h3>Vorbeikommen oder Termin machen</h3><p>Zu den Öffnungszeiten einfach in den Laden kommen. Wer sicher ohne Wartezeit beraten werden will, vereinbart kurz einen Termin.</p></div>
           <div class="step"><div class="step-num">2</div><h3>In Ruhe beraten lassen</h3><p>Wir hören zu, was du brauchst, und zeigen dir die Möglichkeiten – mit allen Kosten auf dem Tisch. Entscheiden darfst du.</p></div>
-          <div class="step"><div class="step-num">3</div><h3>Eingerichtet mitnehmen</h3><p>Neues Handy, Router oder Reparatur: Du gehst mit einem Gerät nach Hause, das funktioniert. Und wenn später etwas ist, bist du bei uns bekannt.</p></div>
+          <div class="step"><div class="step-num">3</div><h3>Eingerichtet mitnehmen</h3><p>Neues Handy oder neuer Router: Du gehst mit einem Gerät nach Hause, das funktioniert. Und wenn später etwas ist, bist du bei uns bekannt.</p></div>
         </div>
       </section>
 
@@ -380,11 +402,11 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         <div class="section-heading"><h2 id="faq-title">Häufige Fragen</h2></div>
         <div class="faq">
           <details><summary>Brauche ich einen Termin?</summary><p>Nein. Zu den Öffnungszeiten kannst du jederzeit vorbeikommen. Für ausführliche Beratungen – zum Beispiel zum Internetanschluss oder zum Smart Home – empfehlen wir einen Termin, dann musst du nicht warten.</p></details>
-          <details><summary>Wie lange dauert eine Reparatur?</summary><p>Das hängt vom Gerät und vom Ersatzteil ab. Viele Reparaturen sind schnell erledigt, bei anderen müssen wir ein Teil bestellen. Was genau auf dich zukommt, sagen wir dir vorher – inklusive Preis.</p></details>
           <details><summary>Kann ich meine Rufnummer mitnehmen?</summary><p>Ja. Bei einem Wechsel zur Telekom kümmern wir uns um die Rufnummernmitnahme. Bring am besten eine aktuelle Rechnung deines bisherigen Anbieters mit, dann geht es schneller.</p></details>
           <details><summary>Gibt es bei mir Glasfaser?</summary><p>Das prüfen wir im Laden in wenigen Minuten anhand deiner Adresse. Falls noch kein Glasfaser verfügbar ist, zeigen wir dir, was aktuell die beste Alternative ist.</p></details>
           <details><summary>Helft ihr auch bei der Einrichtung?</summary><p>Immer. Neues Handy, neuer Router oder Smart-Home-Gerät: Wir richten es mit dir zusammen ein und übertragen auf Wunsch deine Daten vom alten Gerät.</p></details>
           <details><summary>Beratet ihr auch Geschäftskunden?</summary><p>Ja. Für Betriebe, Praxen und Vereine in der Region finden wir passende Mobilfunk- und Internetlösungen – und einen Ansprechpartner, der später auch noch da ist.</p></details>
+          <details><summary>Repariert ihr auch Handys?</summary><p>Wir reparieren nicht selbst im Laden, sondern arbeiten mit einer Partnerwerkstatt zusammen. Du kannst dein Gerät bei uns abgeben, wir schicken es für dich ein. Wie lange das dauert und was es kostet, hängt vom Gerät und vom Schaden ab – frag am besten kurz bei uns nach.</p></details>
         </div>
       </section>
 
@@ -402,7 +424,21 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
           <div class="contact-card">
             <h3>{I["phone"]} Erreichbarkeit</h3>
             <p>Telefon: <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><br>WhatsApp: <a href="{WHATSAPP}" {EXT}>{WA_DISPLAY}</a><br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a></p>
-            <p>Außerhalb der Öffnungszeiten: Schreib uns eine E-Mail oder nutze das <a href="#termin">Terminformular</a> – wir melden uns am nächsten Werktag.</p>
+            <p>Außerhalb der Öffnungszeiten: Schreibe uns eine <a href="{WHATSAPP}" {EXT}>WhatsApp</a> oder nutze das <a href="#kontaktformular">Kontaktformular</a> – wir melden uns am nächsten Werktag.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="follow-title">
+        <div class="follow-panel">
+          <div class="follow-copy">
+            <p class="eyebrow">Immer auf dem Laufenden</p>
+            <h2 id="follow-title">Keine Aktion mehr verpassen.</h2>
+            <p>{FOLLOW_TEXT}</p>
+          </div>
+          <div class="follow-actions">{FOLLOW_CHANNEL_BTN}
+            <a class="button button-outline social-fb" href="{FACEBOOK}" {EXT}>{I["facebook"]} Facebook</a>
+            <a class="button button-outline social-ig" href="{INSTAGRAM}" {EXT}>{I["instagram"]} Instagram</a>
           </div>
         </div>
       </section>
@@ -471,8 +507,10 @@ BAU = f"""      <section class="hero hero-sub"><div>
       </section>
 """
 
-# Preise von der bisherigen Services-Seite (mamei.de/services). "ab"-Preise inkl. MwSt.
-# None = kostenlos. Vor dem Livegang mit Vanessa abgleichen (siehe README).
+# Preise von der bisherigen Services-Seite (mamei.de/services) – laut Vanessa NICHT aktuell (Vorgaben aus dem
+# Brodos-Shop). Durch die neue Preisliste ersetzen, dann oben SERVICES_LIVE = True setzen. Achtung: Reparaturen
+# laufen über die Partnerwerkstatt, nicht im Laden – die Gruppe „Reparatur“ entsprechend anpassen oder streichen.
+# "ab"-Preise inkl. MwSt., None = kostenlos.
 PRICES = [
  ("mobile", "Smartphone einrichten", "Neues Gerät? Wir richten es mit dir ein und ziehen deine Daten um.", [
    ("Ersteinrichtung", "ab 29,90 €"),
@@ -565,6 +603,11 @@ IMPRESSUM = f"""      <section class="hero hero-sub"><div>
       </section>
 """
 
+# Datenschutz, Abschnitt 6: Den WhatsApp-Kanal nur nennen, wenn er auch verlinkt ist.
+SOCIAL_PRIVACY = "unsere Profile bei Facebook und Instagram (Anbieter: Meta Platforms Ireland Limited)"
+if WHATSAPP_CHANNEL:
+    SOCIAL_PRIVACY += " sowie auf unseren WhatsApp-Kanal (Anbieter: WhatsApp Ireland Limited)"
+
 DATENSCHUTZ = f"""      <section class="hero hero-sub"><div>
         <nav class="breadcrumb" aria-label="Brotkrumen"><a href="index.html">Start</a><span>›</span><span>Datenschutzerklärung</span></nav>
         <h1>Datenschutzerklärung</h1>
@@ -578,8 +621,8 @@ DATENSCHUTZ = f"""      <section class="hero hero-sub"><div>
         <h3>Server-Logfiles</h3>
         <p>Beim Aufruf der Website erhebt der Hoster automatisch Informationen in sogenannten Server-Logfiles: IP-Adresse (gekürzt bzw. nach kurzer Zeit gelöscht), Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Browsertyp und -version, Betriebssystem, Referrer-URL. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der technisch fehlerfreien Darstellung, der Sicherheit und der Stabilität der Website. Die Logfiles werden nach spätestens sieben Tagen gelöscht, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls benötigt werden.</p>
         <h2>3. Kontaktaufnahme</h2>
-        <h3>Kontakt- und Terminformulare</h3>
-        <p>Wenn du uns über das Terminformular oder die Baumontage-Anfrage kontaktierst, verarbeiten wir die von dir eingegebenen Angaben (Name, Telefonnummer, optional E-Mail-Adresse, Thema, Nachricht sowie Zeitpunkt der Anfrage) ausschließlich zur Bearbeitung deiner Anfrage. Die Angaben werden per E-Mail an unser Postfach übermittelt und dort gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens jedoch nach zwölf Monaten.</p>
+        <h3>Kontaktformular und Baumontage-Anfrage</h3>
+        <p>Wenn du uns über das Kontaktformular oder die Baumontage-Anfrage kontaktierst, verarbeiten wir die von dir eingegebenen Angaben (Name, Telefonnummer, optional E-Mail-Adresse, Thema, Nachricht sowie Zeitpunkt der Anfrage) ausschließlich zur Bearbeitung deiner Anfrage. Die Angaben werden per E-Mail an unser Postfach übermittelt und dort gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens jedoch nach zwölf Monaten.</p>
         <p>Zum Schutz vor automatisierten Anfragen prüfen die Formulare ein verstecktes Feld und die Ausfüllzeit. Dabei werden keine externen Dienste eingesetzt und keine Daten an Dritte übermittelt.</p>
         <h3>E-Mail und Telefon</h3>
         <p>Wenn du uns per E-Mail oder Telefon kontaktierst, verarbeiten wir deine Angaben zur Bearbeitung des Anliegens (Art. 6 Abs. 1 lit. b und f DSGVO). Unsere E-Mail-Postfächer werden ebenfalls bei ALL-INKL.COM in Deutschland betrieben.</p>
@@ -591,6 +634,7 @@ DATENSCHUTZ = f"""      <section class="hero hero-sub"><div>
         <p>Du kannst uns auch per WhatsApp erreichen. Der Link auf unserer Website öffnet WhatsApp erst nach deinem Klick; bis dahin werden keine Daten an WhatsApp übertragen. Wenn du uns über WhatsApp schreibst, verarbeiten wir deine Nachricht und deine Telefonnummer zur Bearbeitung deines Anliegens (Art. 6 Abs. 1 lit. b und f DSGVO). Anbieter des Dienstes ist die WhatsApp Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland; es gelten deren <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer">Datenschutzhinweise</a>. Wir nutzen WhatsApp ausschließlich zur Kommunikation mit Kunden, die uns dort anschreiben, und löschen Chatverläufe, sobald das Anliegen erledigt ist. Wer das nicht möchte, erreicht uns genauso per Telefon, E-Mail oder Formular.</p>
         <h2>6. Externe Links und Online-Terminbuchung</h2>
         <p>Die Online-Terminbuchung erfolgt über ein externes Buchungsportal, das wir verlinken. Erst mit dem Klick auf den Link verlässt du unsere Website; Anbieter des Buchungsportals ist die Telekom Deutschland GmbH, Landgrabenweg 151, 53227 Bonn; für die Verarbeitung deiner Daten dort gelten die <a href="https://www.telekom.de/ueber-das-unternehmen/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzhinweise der Telekom</a>. Für die Routenplanung verlinken wir auf OpenStreetMap. Der Link öffnet erst nach deinem Klick eine externe Website; vorher werden keine Daten an den Anbieter übertragen. Für die Inhalte verlinkter Seiten gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
+        <p>Außerdem verlinken wir auf {SOCIAL_PRIVACY}. Das sind einfache Links ohne eingebundene Inhalte oder Plugins: Beim Besuch unserer Website werden keine Daten an diese Dienste übertragen. Erst wenn du einen der Links anklickst, verlässt du unsere Website, und es gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
         <h2>7. Deine Rechte</h2>
         <p>Du hast gegenüber uns folgende Rechte hinsichtlich der dich betreffenden personenbezogenen Daten:</p>
         <ul>
@@ -603,7 +647,7 @@ DATENSCHUTZ = f"""      <section class="hero hero-sub"><div>
         <p>Diese Website nutzt eine TLS-Verschlüsselung (erkennbar am „https“ in der Adresszeile). Dadurch sind Daten, die du an uns übermittelst, auf dem Übertragungsweg vor dem Zugriff Dritter geschützt.</p>
         <h2>9. Änderungen</h2>
         <p>Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
-        <p><em>Stand: November 2026</em></p>
+        <p><em>Stand: Dezember 2026</em></p>
       </section>
 """
 
@@ -639,14 +683,15 @@ def page(fname, title, desc, body, current="", extra="", noindex=False):
     print("wrote", fname, len(html))
 
 page("index.html", "MAMEI Elektronik – Handys, Tarife & Beratung | Telekom Partner Shop Gersfeld",
-     "Mobilfunk, Internet & Glasfaser, Reparatur, Smart Home und Baumontage in Gersfeld (Rhön). Persönliche Beratung seit 1994 – Telekom Partner Shop.",
+     "Mobilfunk, Internet & Glasfaser, Smart Home und Baumontage in Gersfeld (Rhön). Persönliche Beratung seit 1994 – Telekom Partner Shop.",
      INDEX, extra=LD)
 page("baumontage.html", "Baumontage in der Rhön – Glasfaser, Netzwerk, Sat & Smart Home | MAMEI Elektronik",
      "Baumontage von MAMEI Elektronik Gersfeld: Glasfaser im Gebäude, Netzwerkverkabelung, WLAN, Sat-Technik und Smart-Home-Vorbereitung für Neubau und Sanierung.",
      BAU, current="baumontage")
-page("services.html", "Services & Preise – Einrichtung, Reparatur, SIM & mehr | MAMEI Elektronik Gersfeld",
-     "Smartphone einrichten, Reparatur, Vertrags- und SIM-Service, Router- und Smart-Home-Installation: alle Services von MAMEI Elektronik in Gersfeld mit Preisen.",
-     SERVICES, current="services")
+if SERVICES_LIVE:
+    page("services.html", "Services & Preise – Einrichtung, Reparatur, SIM & mehr | MAMEI Elektronik Gersfeld",
+         "Smartphone einrichten, Reparatur, Vertrags- und SIM-Service, Router- und Smart-Home-Installation: alle Services von MAMEI Elektronik in Gersfeld mit Preisen.",
+         SERVICES, current="services")
 page("impressum.html", "Impressum | MAMEI Elektronik GmbH", "Impressum der MAMEI Elektronik GmbH, Gersfeld (Rhön).", IMPRESSUM, noindex=True)
 page("datenschutz.html", "Datenschutzerklärung | MAMEI Elektronik GmbH", "Datenschutzerklärung der MAMEI Elektronik GmbH: Hosting, Kontaktformulare, Cookies, Rechte der Betroffenen.", DATENSCHUTZ, noindex=True)
 page("danke.html", "Danke für deine Anfrage | MAMEI Elektronik", "Deine Anfrage ist bei MAMEI Elektronik angekommen.", DANKE, noindex=True)

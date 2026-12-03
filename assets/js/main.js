@@ -31,7 +31,7 @@
      ins Bild kommen, erscheinen leicht versetzt nacheinander. */
   if (!reduceMotion && "IntersectionObserver" in window) {
     var REVEAL = [
-      [".section-heading, .about-panel, .prose", ""],
+      [".section-heading, .about-panel, .follow-panel, .prose", ""],
       [".service-card, .detail-card, .price-card, .step, .faq details, .contact-card", ""],
       [".about-grid > .offer-image, .split > .panel-dark", "reveal-left"],
       [".about-grid > .about-copy, .split > .panel:not(.panel-dark)", "reveal-right"]
@@ -163,7 +163,7 @@
       var tel = form.querySelector('input[name="telefon"]');
       if (tel && tel.value.replace(/\D/g, "").length < 6) {
         e.preventDefault();
-        if (err) { err.textContent = "Bitte gib eine Telefonnummer an, unter der wir dich für die Terminbestätigung erreichen."; err.classList.add("is-visible"); }
+        if (err) { err.textContent = "Bitte gib eine Telefonnummer an, unter der wir dich erreichen können."; err.classList.add("is-visible"); }
         tel.focus();
         return;
       }

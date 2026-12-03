@@ -1,7 +1,8 @@
 <?php
 /**
  * MAMEI Elektronik – Formularhandler
- * Nimmt Termin- und Baumontage-Anfragen entgegen und sendet sie per E-Mail an den Laden.
+ * Nimmt Anfragen aus dem Kontaktformular (Startseite) und der Baumontage-Seite entgegen
+ * und sendet sie per E-Mail an den Laden.
  * Keine Speicherung in einer Datenbank, kein externer Dienst.
  *
  * Einstellungen:
@@ -21,7 +22,7 @@ function zurueck_mit_fehler(string $grund): void {
     // Bei Fehlern zurück zum Formular; der Nutzer sieht eine allgemeine Meldung.
     $ref = $_SERVER['HTTP_REFERER'] ?? 'index.html';
     $ref = preg_replace('/[#?].*$/', '', $ref);
-    $ziel = (strpos($ref, 'baumontage') !== false) ? 'baumontage.html?fehler=1#anfrage' : 'index.html?fehler=1#termin';
+    $ziel = (strpos($ref, 'baumontage') !== false) ? 'baumontage.html?fehler=1#anfrage' : 'index.html?fehler=1#kontaktformular';
     protokoll('fehler: ' . $grund);
     header('Location: ' . $ziel, true, 303);
     exit;
@@ -62,16 +63,19 @@ if ($ts > 0 && (microtime(true) * 1000 - $ts) < $MIN_SEKUNDEN * 1000) {
     exit;
 }
 
-// 3) Pflichtfelder
+// 3) Pflichtfelder (Feldnamen wie im Formular in build.py: name, telefon, email, thema, wunschtermin, nachricht, consent)
 $art       = feld('art', 20) === 'baumontage' ? 'baumontage' : 'termin';
 $name      = feld('name', 120);
-$kontakt   = feld('kontakt', 160);
+$telefon   = feld('telefon', 40);
+$email     = feld('email', 160);
 $thema     = feld('thema', 120);
 $zusatz    = feld('wunschtermin', 200);
 $nachricht = feld('nachricht', 3000);
 $consent   = feld('consent', 5);
 
-if ($name === '' || mb_strlen($kontakt) < 5 || $consent !== '1') {
+// Name, Telefonnummer (mindestens 6 Ziffern) und Einwilligung sind Pflicht; E-Mail ist optional.
+$ziffern = (string) preg_replace('/\D/', '', $telefon);
+if ($name === '' || strlen($ziffern) < 6 || $consent !== '1') {
     zurueck_mit_fehler('pflichtfelder');
 }
 // Links in der Nachricht sind bei echten Kunden selten, bei Spam fast immer vorhanden.
@@ -83,14 +87,16 @@ if (preg_match_all('~https?://~i', $nachricht) > 2) {
 
 // 4) Mail zusammenbauen
 $istBau   = $art === 'baumontage';
-$betreff  = $istBau ? 'Baumontage-Anfrage über mamei.de' : 'Terminanfrage über mamei.de';
-$betreff .= ' – ' . $name;
+// Das Kontaktformular ist für Terminwünsche und andere Anliegen: Mit Wunschtermin heißt die Mail „Terminanfrage“, sonst „Anfrage“.
+$titel    = $istBau ? 'Baumontage-Anfrage' : ($zusatz !== '' ? 'Terminanfrage' : 'Anfrage');
+$betreff  = $titel . ' über mamei.de – ' . $name;
 
 $zeilen = [
-    ($istBau ? 'Neue Baumontage-Anfrage' : 'Neue Terminanfrage') . ' über die Website',
+    'Neue ' . $titel . ' über die Website',
     str_repeat('-', 48),
     'Name:          ' . $name,
-    'Kontakt:       ' . $kontakt,
+    'Telefon:       ' . $telefon,
+    'E-Mail:        ' . ($email !== '' ? $email : '–'),
     ($istBau ? 'Montageart:    ' : 'Thema:         ') . $thema,
     ($istBau ? 'Objekt/Ort:    ' : 'Wunschtermin:  ') . ($zusatz !== '' ? $zusatz : '–'),
     '',
@@ -100,14 +106,14 @@ $zeilen = [
     str_repeat('-', 48),
     'Gesendet am:   ' . date('d.m.Y H:i') . ' Uhr',
     'Einwilligung:  erteilt (Datenschutzhinweis bestätigt)',
-    'Hinweis: Antwort bitte direkt an die oben genannte Kontaktangabe.',
+    'Hinweis: Antwort bitte direkt an die oben genannten Kontaktdaten.',
 ];
 $text = implode("\n", $zeilen);
 
-// Falls der Kunde eine E-Mail-Adresse angegeben hat, als Reply-To setzen
+// Falls der Kunde eine gültige E-Mail-Adresse angegeben hat, als Reply-To setzen
 $replyTo = '';
-if (filter_var($kontakt, FILTER_VALIDATE_EMAIL)) {
-    $replyTo = $kontakt;
+if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $replyTo = $email;
 }
 
 $header  = 'From: =?UTF-8?B?' . base64_encode($ABSENDERNAME) . "?= <{$ABSENDER}>\r\n";

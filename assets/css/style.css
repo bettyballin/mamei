@@ -31,7 +31,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; /* Sprungziele landen unter dem fixierten Header */ }
 body {
   margin: 0; background: var(--page); color: var(--ink);
   font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -274,6 +274,17 @@ textarea { min-height: 110px; resize: vertical; }
 .hours .today + div { font-weight: 700; }
 .hours .closed { color: var(--muted); font-style: italic; }
 
+/* ---------- Folge uns (WhatsApp-Kanal, Facebook, Instagram) ---------- */
+.follow-panel {
+  padding: clamp(24px, 3.2vw, 40px); border-radius: var(--radius-lg); background: var(--hero);
+  border: 1px solid rgba(255, 255, 255, .8); box-shadow: var(--shadow-sm);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;
+}
+.follow-copy { flex: 1 1 380px; }
+.follow-copy h2 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.03em; font-weight: 800; line-height: 1.15; color: var(--accent-deep); }
+.follow-copy p:not(.eyebrow) { color: var(--muted); font-size: 15.5px; max-width: 560px; }
+.follow-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
 /* ---------- Footer ---------- */
 .site-footer { margin-top: 40px; padding: 28px 0 24px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
 .site-footer strong { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
@@ -313,6 +324,7 @@ textarea { min-height: 110px; resize: vertical; }
 .social-fb svg { fill: currentColor; stroke: none; }
 .social-ig svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
 .social-ig svg circle:last-child { fill: currentColor; }
+.social-wa svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Schwebender WhatsApp-Button ---------- */
 .wa-float {
@@ -374,6 +386,7 @@ textarea { min-height: 110px; resize: vertical; }
   .site-footer { padding-bottom: 96px; } /* Platz für den WhatsApp-Button */
 }
 @media (max-width: 640px) {
+  html { scroll-padding-top: 82px; }
   .wrap { width: min(100% - 24px, 1240px); }
   .header-inner { min-height: 70px; gap: 12px; }
   .header-mascot { width: 42px; height: 42px; }
@@ -400,14 +413,19 @@ textarea { min-height: 110px; resize: vertical; }
   .service-card { min-height: 0; }
   .detail-card { grid-template-columns: 1fr; padding: 20px; }
   .price-card { padding: 20px; }
+  /* Footer am Handy: eine Zeile aus Links und Copyright, ohne Social-Symbole */
+  .footer-bottom { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .footer-links { display: contents; }
+  .footer-desktop, .footer-social { display: none; }
+  .follow-actions { width: 100%; }
+  .follow-actions .button { flex: 1 1 140px; }
+  .follow-actions .button-primary { flex-basis: 100%; }
   .price-head { grid-template-columns: 1fr; gap: 12px; }
   .steps, .contact-grid, .facts, .form-row { grid-template-columns: 1fr; }
   .about-panel { border-radius: 22px; }
   .mobile-bar { display: flex; }
   body { padding-bottom: 80px; }
   .wa-float { right: 14px; bottom: 86px; width: 52px; height: 52px; }
-  .footer-bottom { grid-template-columns: 1fr; justify-items: start; }
-  .footer-copy { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
