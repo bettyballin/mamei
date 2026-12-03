@@ -17,7 +17,7 @@ INSTAGRAM = "https://www.instagram.com/mameielektronik/"
 WA_DISPLAY = "06654 918600"
 # WhatsApp-Kanal: Link aus WhatsApp kopieren (Kanal öffnen → Kanalname antippen → „Link kopieren“),
 # Form https://whatsapp.com/channel/… Solange leer, zeigt der Bereich „Folge uns“ nur Facebook und Instagram.
-WHATSAPP_CHANNEL = ""
+WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029Vb69ZV2CRs1j649OdJ2Q"
 # Seite „Services & Preise“ (services.html): Die Preise in PRICES stammen aus dem alten Brodos-Shop und sind
 # nicht aktuell. Erst auf True setzen, wenn die aktuelle Preisliste eingetragen ist – dann wird die Seite
 # gebaut und in Menü, Footer und Hero-Leiste verlinkt (zusätzlich wieder in sitemap.xml eintragen).
@@ -301,7 +301,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
           </a>
           <a class="service-card" href="#internet">
             <div class="service-icon" aria-hidden="true">{I["wifi"]}</div>
-            <h2>Internet</h2><p>DSL, Glasfaser &amp; WLAN</p><span class="text-link">Entdecken ↗</span>
+            <h2>Internet &amp; Telefonie</h2><p>DSL, Glasfaser &amp; WLAN</p><span class="text-link">Entdecken ↗</span>
           </a>
           <a class="service-card" href="#service">
             <div class="service-icon" aria-hidden="true">{I["tool"]}</div>
@@ -318,7 +318,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
           </a>
           <a class="service-card wide" href="#termin">
             <div class="service-icon" aria-hidden="true">{I["cal"]}</div>
-            <div><h2>Beratung</h2><p>Persönlich &amp; unkompliziert – mit Termin ohne Wartezeit, ohne Termin einfach vorbeikommen.</p></div>
+            <div><h2>Beratung</h2><p>Persönlich &amp; unkompliziert – mit Termin ohne Wartezeit.</p></div>
             <span class="text-link">Termin buchen ↗</span>
           </a>
         </div>
@@ -341,7 +341,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
             <div class="service-icon" aria-hidden="true">{I["mobile"]}</div>
             <div>
               <h3>Mobilfunk &amp; Tarife</h3>
-              <p>Als Telekom Partner Shop beraten wir zu allen Telekom-Tarifen – für Privat- und Geschäftskunden.</p>
+              <p>Als Telekom &amp; congstar Partner Shop beraten wir zu allen Tarifen von Telekom und congstar – für Privat- und Geschäftskunden.</p>
               <ul><li>Neuvertrag und Vertragsverlängerung</li><li>Rufnummernmitnahme von anderen Anbietern</li><li>Tarifcheck für bestehende Verträge</li><li>Smartphones, Zubehör und Einrichtung vor Ort</li><li>Lösungen für Betriebe in der Region</li></ul>
             </div>
           </article>
