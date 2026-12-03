@@ -324,7 +324,7 @@ textarea { min-height: 110px; resize: vertical; }
 .social-fb svg { fill: currentColor; stroke: none; }
 .social-ig svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
 .social-ig svg circle:last-child { fill: currentColor; }
-.social-wa svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.social-wa svg { fill: currentColor; stroke: none; }
 
 /* ---------- Schwebender WhatsApp-Button ---------- */
 .wa-float {
