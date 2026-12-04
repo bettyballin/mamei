@@ -432,7 +432,7 @@ textarea { min-height: 110px; resize: vertical; }
   .service-card.wide .text-link { margin: 0; padding-top: 10px; }
   .service-card.wide.has-photo { align-items: stretch; }
   .wide-photo { width: 100%; aspect-ratio: 16 / 9; }
-  .wide-body { padding: 18px 20px 0; }
+  .wide-body { padding: 18px 20px 0; align-self: stretch; } /* gestapelt: volle Breite statt mittig – sonst rückt kurzer Text ein */
   .service-card.wide.has-photo .text-link { align-self: flex-start; padding: 10px 20px 20px; }
   .service-card { min-height: 0; }
   .detail-card { grid-template-columns: 1fr; padding: 20px; }
