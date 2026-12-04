@@ -296,7 +296,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         </div>
         <nav class="hero-services" aria-label="Unsere Services">
           <a href="#mobilfunk"><span class="hero-service-icon">{I["mobile"]}</span><span>Mobilfunk</span></a>
-          <a href="#internet"><span class="hero-service-icon">{I["router"]}</span><span>Internet, Festnetz &amp;<br>TV</span></a>
+          <a href="#internet"><span class="hero-service-icon">{I["router"]}</span><span>Internet,<br>Festnetz &amp;&nbsp;TV</span></a>
           <a href="baumontage.html"><span class="hero-service-icon">{I["helmet"]}</span><span>Baumontage</span></a>
           <a href="{SERVICES_HREF}"><span class="hero-service-icon">{I["care"]}</span><span>Weitere<br>Services</span></a>
         </nav>

@@ -453,6 +453,13 @@ textarea { min-height: 110px; resize: vertical; }
   body { padding-bottom: 80px; }
   .wa-float { right: 14px; bottom: 86px; width: 52px; height: 52px; }
 }
+@media (max-width: 420px) {
+  /* Schmale Handys: Spalten nur so breit wie ihr Inhalt – so passt „Festnetz & TV“ in eine Zeile und nichts läuft über. */
+  .hero-services { grid-template-columns: auto auto; justify-content: space-between; gap: 16px 10px; }
+  .hero-services a { gap: 8px; font-size: 14px; }
+  .hero-service-icon { width: 42px; height: 42px; }
+  .hero-service-icon svg { width: 23px; height: 23px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
