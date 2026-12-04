@@ -261,7 +261,7 @@ PHOTO_CARDS = "\n".join([
     photo_card("internet", "Internet, Telefonie &amp; TV",
                "Wir prüfen, was an deiner Adresse geht, und richten alles ein.",
                ["DSL und Glasfaser", "Router und WLAN", "TV – auch ohne Internetanschluss"],
-               img="karte-internet.jpg", alt="WLAN-Router auf einem Sideboard im Wohnzimmer"),
+               img="karte-internet.jpg", alt="WLAN-Router auf einem Holztisch neben Tablet, Pflanze und Tasse"),
     photo_card("service", "Service &amp; Einrichtung",
                "Neues Gerät oder ein Handy, das nicht mehr will? Wir helfen weiter.",
                ["Einrichtung und Datenumzug", "Zubehör, Hüllen und Schutzfolien", "Reparatur über Partnerwerkstatt"],
