@@ -168,7 +168,7 @@ def form(kind, note):
         extra = """
           <label>Worum geht es?
             <select name="thema">
-              <option>Mobilfunk &amp; Tarife</option><option>Internet &amp; Glasfaser</option><option>Hardware</option>
+              <option>Mobilfunk &amp; Tarife</option><option>Internet, Telefonie &amp; TV</option><option>Hardware</option>
               <option>Smart Home</option><option>Baumontage</option><option>Etwas anderes</option>
             </select>
           </label>
@@ -301,7 +301,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
           </a>
           <a class="service-card" href="#internet">
             <div class="service-icon" aria-hidden="true">{I["wifi"]}</div>
-            <h2>Internet &amp; Telefonie</h2><p>DSL, Glasfaser &amp; WLAN</p><span class="text-link">Entdecken ↗</span>
+            <h2>Internet &amp; Telefonie</h2><p>DSL, Glasfaser &amp; TV</p><span class="text-link">Entdecken ↗</span>
           </a>
           <a class="service-card" href="#service">
             <div class="service-icon" aria-hidden="true">{I["tool"]}</div>
@@ -348,9 +348,9 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
           <article class="detail-card" id="internet">
             <div class="service-icon" aria-hidden="true">{I["wifi"]}</div>
             <div>
-              <h3>Internet &amp; Glasfaser</h3>
+              <h3>Internet, Telefonie &amp; TV</h3>
               <p>Wir prüfen, was an deiner Adresse verfügbar ist, kümmern uns um den Anschluss und richten Router und WLAN so ein, dass es im ganzen Haus funktioniert.</p>
-              <ul><li>Verfügbarkeitscheck für DSL und Glasfaser</li><li>Anschluss, Anbieterwechsel und Umzug</li><li>Router-Einrichtung und WLAN-Optimierung</li><li>Fernsehen über das Internet</li><li>Hilfe, wenn es mal nicht läuft</li></ul>
+              <ul><li>Verfügbarkeitscheck für DSL und Glasfaser</li><li>Anschluss, Anbieterwechsel und Umzug</li><li>Router-Einrichtung und WLAN-Optimierung</li><li>TV – auch ohne Internetanschluss</li><li>Hilfe, wenn es mal nicht läuft</li></ul>
             </div>
           </article>
           <article class="detail-card" id="service">
