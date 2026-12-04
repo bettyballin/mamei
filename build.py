@@ -22,7 +22,7 @@ WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029Vb69ZV2CRs1j649OdJ2Q"
 # nicht aktuell. Erst auf True setzen, wenn die aktuelle Preisliste eingetragen ist – dann wird die Seite
 # gebaut und in Menü, Footer und Hero-Leiste verlinkt (zusätzlich wieder in sitemap.xml eintragen).
 SERVICES_LIVE = False
-SERVICES_HREF = "services.html" if SERVICES_LIVE else "#leistungen"
+SERVICES_HREF = "services.html" if SERVICES_LIVE else "#services"
 BOOKING = BOOKING_PORTAL
 EXT = 'target="_blank" rel="noopener noreferrer"'
 
@@ -32,6 +32,7 @@ I = {
  "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.6 7-12.5A7 7 0 0 0 5 9.5C5 14.4 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
  "clock": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  "cal": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+ "keypad": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><rect x="8.6" y="5" width="6.8" height="3.6" rx=".6"/><path d="M9.2 11.8h.01M12 11.8h.01M14.8 11.8h.01M9.2 15h.01M12 15h.01M14.8 15h.01M9.2 18.2h.01M12 18.2h.01M14.8 18.2h.01" stroke-linecap="round" stroke-width="2.2"/></svg>',
  "mobile": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/></svg>',
  "wifi": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.5 12a9.5 9.5 0 0 1 13 0M8.8 15.5a4.7 4.7 0 0 1 6.4 0"/><circle cx="12" cy="19" r=".8"/></svg>',
  "tool": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a5 5 0 0 0-6.8 6.8L3 18l3 3 4.7-4.7a5 5 0 0 0 6.8-6.8l-3 3-3-3 3-3Z"/></svg>',
@@ -169,7 +170,7 @@ def form(kind, note):
           <label>Worum geht es?
             <select name="thema">
               <option>Mobilfunk &amp; Tarife</option><option>Internet, Telefonie &amp; TV</option><option>Hardware</option>
-              <option>Smart Home</option><option>Baumontage</option><option>Etwas anderes</option>
+              <option>Seniorenprodukte</option><option>Smart Home</option><option>Baumontage</option><option>Etwas anderes</option>
             </select>
           </label>
           <label>Wunschtermin <span class="optional">(optional)</span>
@@ -217,7 +218,7 @@ def form(kind, note):
 LD = """  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ElectronicsStore","@id":"https://mamei.de/#store","name":"MAMEI Elektronik GmbH","url":"https://mamei.de/",
    "image":"https://mamei.de/assets/img/team.jpg","logo":"https://mamei.de/assets/img/mamei-maennchen.png","telephone":"+49 6654 918600","email":"info@mamei.de","foundingDate":"1994",
-   "description":"Telekom Partner Shop in Gersfeld (Rhön): Mobilfunk, Internet & Glasfaser, Smart Home und Baumontage. Persönliche Beratung seit 1994.",
+   "description":"Telekom Partner Shop in Gersfeld (Rhön): Mobilfunk, Internet & TV, Seniorenprodukte und Baumontage. Persönliche Beratung seit 1994.",
    "address":{"@type":"PostalAddress","streetAddress":"Ursinusstr. 13","postalCode":"36129","addressLocality":"Gersfeld (Rhön)","addressRegion":"Hessen","addressCountry":"DE"},
    "openingHoursSpecification":[
      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Friday"],"opens":"10:00","closes":"12:00"},
@@ -280,7 +281,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
           <div class="panel panel-dark">
             <p class="eyebrow">Termin vereinbaren</p>
             <h2 id="termin-title">Online buchen</h2>
-            <p>Wähle im Telekom-Buchungsportal einfach Tag und Uhrzeit. Für Beratungen zu Tarif, Internet oder Smart Home.</p>
+            <p>Wähle im Telekom-Buchungsportal einfach Tag und Uhrzeit. Für Beratungen zu Tarif, Internet oder TV.</p>
             <a class="button button-primary button-light-on-dark" href="{BOOKING}" {EXT}>{I["cal"]} Jetzt online Termin buchen ↗</a>
             <div class="contact-list">
               <a href="tel:{PHONE_TEL}">{I["phone"]}<span>{PHONE_DISPLAY}<small>Telefonisch zu den Öffnungszeiten</small></span></a>
@@ -307,9 +308,9 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
             <div class="service-icon" aria-hidden="true">{I["tool"]}</div>
             <h2>Service</h2><p>Einrichtung &amp; Hilfe</p><span class="text-link">Service ansehen ↗</span>
           </a>
-          <a class="service-card" href="#smarthome">
-            <div class="service-icon" aria-hidden="true">{I["home"]}</div>
-            <h2>Smart Home</h2><p>Eingerichtet &amp; erklärt</p><span class="text-link">Entdecken ↗</span>
+          <a class="service-card" href="#senioren">
+            <div class="service-icon" aria-hidden="true">{I["keypad"]}</div>
+            <h2>Seniorenprodukte</h2><p>Einfach &amp; gut erklärt</p><span class="text-link">Entdecken ↗</span>
           </a>
           <a class="service-card wide" href="baumontage.html">
             <div class="service-icon" aria-hidden="true">{I["helmet"]}</div>
@@ -361,15 +362,24 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
               <ul><li>Einrichtung neuer Geräte direkt im Laden</li><li>Datenübertragung vom alten aufs neue Gerät</li><li>Zubehör, Hüllen und Schutzfolien</li><li>Hilfe, wenn mit Handy oder Tarif etwas nicht stimmt</li><li>Reparaturen über unsere Partnerwerkstatt – wir schicken dein Gerät für dich ein</li></ul>
             </div>
           </article>
-          <article class="detail-card" id="smarthome">
-            <div class="service-icon" aria-hidden="true">{I["home"]}</div>
+          <article class="detail-card" id="senioren">
+            <div class="service-icon" aria-hidden="true">{I["keypad"]}</div>
             <div>
-              <h3>Smart Home</h3>
-              <p>Licht, Heizung, Sicherheit – smart, aber verständlich. Wir richten alles ein und erklären es so, dass du es auch ohne uns bedienen kannst.</p>
-              <ul><li>Beratung, welche Lösung zu deinem Zuhause passt</li><li>Einrichtung von Geräten und Apps</li><li>Vernetzung mit bestehender Technik</li><li>Einweisung für die ganze Familie</li></ul>
+              <h3>Seniorenprodukte</h3>
+              <p>Technik, die einfach zu bedienen ist: große Tasten, klare Anzeige, Hilfe auf Knopfdruck. Wir nehmen uns Zeit und erklären alles in Ruhe.</p>
+              <ul><li>Handys mit Notruffunktion</li><li>Großtastentelefone für zu Hause</li><li>Smartphone-Lernbücher</li><li>Einrichtung und Einweisung im Laden</li></ul>
             </div>
           </article>
         </div>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <h2 id="services-title">Weitere Services</h2>
+          <p>Die kleinen Dinge rund ums Handy, die wir im Laden für dich erledigen.</p>
+        </div>
+        <ul class="svc-list"><li><strong>Datenübertragung aufs neue Smartphone</strong><span>Kontakte, Fotos und Videos, WhatsApp und weitere Apps, Google- oder iOS-Konto, verfügbare Software-Updates</span></li><li><strong>Smartphone-Ersteinrichtung</strong><span>Google- oder iOS-Konto, auf Wunsch WhatsApp und andere Apps, verfügbare Software-Updates</span></li><li><strong>Einrichtung Großtastenhandy</strong><span>SIM-Karte einlegen, Datum und Uhrzeit einstellen, auf Wunsch bis zu 5 Kontakte einspeichern</span></li><li><strong>SIM-Karte stanzen</strong><span>Auf Micro- oder Nano-SIM</span></li><li><strong>Ersatzkarte bei Verlust</strong><span>Wenn SIM-Karte oder Handy verloren gegangen sind</span></li><li><strong>Ersatzkarte bei Defekt</strong><span>Wenn die SIM-Karte plötzlich nicht mehr funktioniert</span></li><li><strong>PIN-/PUK-Abfrage</strong><span>Wenn du PIN oder PUK vergessen hast</span></li><li><strong>Prepaidkarte schalten oder reaktivieren</strong><span>Neue Karte freischalten oder eine alte wieder in Betrieb nehmen</span></li><li><strong>Kostenvoranschlag für die Versicherung</strong><span>Für die Schadensmeldung bei deiner Versicherung</span></li><li><strong>Vor-Ort-Service</strong><span>Wir kommen zu dir nach Hause – abgerechnet nach Zeit</span></li></ul>
+        <p class="price-note">Was ein Service kostet, sagen wir dir vorher. Für Bestandskunden – Smartphone, Handy oder Vertrag bei uns gekauft – sind Einrichtung, Datenübertragung und SIM-Stanzen günstiger.</p>
       </section>
 
       <section class="section" aria-labelledby="ablauf-title">
@@ -401,7 +411,7 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
       <section class="section" aria-labelledby="faq-title">
         <div class="section-heading"><h2 id="faq-title">Häufige Fragen</h2></div>
         <div class="faq">
-          <details><summary>Brauche ich einen Termin?</summary><p>Nein. Zu den Öffnungszeiten kannst du jederzeit vorbeikommen. Für ausführliche Beratungen – zum Beispiel zum Internetanschluss oder zum Smart Home – empfehlen wir einen Termin, dann musst du nicht warten.</p></details>
+          <details><summary>Brauche ich einen Termin?</summary><p>Nein. Zu den Öffnungszeiten kannst du jederzeit vorbeikommen. Für ausführliche Beratungen – zum Beispiel zum Internetanschluss oder zu einem neuen Tarif – empfehlen wir einen Termin, dann musst du nicht warten.</p></details>
           <details><summary>Kann ich meine Rufnummer mitnehmen?</summary><p>Ja. Bei einem Wechsel zur Telekom kümmern wir uns um die Rufnummernmitnahme. Bring am besten eine aktuelle Rechnung deines bisherigen Anbieters mit, dann geht es schneller.</p></details>
           <details><summary>Gibt es bei mir Glasfaser?</summary><p>Das prüfen wir im Laden in wenigen Minuten anhand deiner Adresse. Falls noch kein Glasfaser verfügbar ist, zeigen wir dir, was aktuell die beste Alternative ist.</p></details>
           <details><summary>Helft ihr auch bei der Einrichtung?</summary><p>Immer. Neues Handy, neuer Router oder Smart-Home-Gerät: Wir richten es mit dir zusammen ein und übertragen auf Wunsch deine Daten vom alten Gerät.</p></details>
@@ -683,7 +693,7 @@ def page(fname, title, desc, body, current="", extra="", noindex=False):
     print("wrote", fname, len(html))
 
 page("index.html", "MAMEI Elektronik – Handys, Tarife & Beratung | Telekom Partner Shop Gersfeld",
-     "Mobilfunk, Internet & Glasfaser, Smart Home und Baumontage in Gersfeld (Rhön). Persönliche Beratung seit 1994 – Telekom Partner Shop.",
+     "Mobilfunk, Internet & TV, Seniorenprodukte und Baumontage in Gersfeld (Rhön). Persönliche Beratung seit 1994 – Telekom Partner Shop.",
      INDEX, extra=LD)
 page("baumontage.html", "Baumontage in der Rhön – Glasfaser, Netzwerk, Sat & Smart Home | MAMEI Elektronik",
      "Baumontage von MAMEI Elektronik Gersfeld: Glasfaser im Gebäude, Netzwerkverkabelung, WLAN, Sat-Technik und Smart-Home-Vorbereitung für Neubau und Sanierung.",

@@ -31,7 +31,7 @@
      ins Bild kommen, erscheinen leicht versetzt nacheinander. */
   if (!reduceMotion && "IntersectionObserver" in window) {
     var REVEAL = [
-      [".section-heading, .about-panel, .follow-panel, .prose", ""],
+      [".section-heading, .about-panel, .follow-panel, .svc-list, .prose", ""],
       [".service-card, .detail-card, .price-card, .step, .faq details, .contact-card", ""],
       [".about-grid > .offer-image, .split > .panel-dark", "reveal-left"],
       [".about-grid > .about-copy, .split > .panel:not(.panel-dark)", "reveal-right"]
