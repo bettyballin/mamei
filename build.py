@@ -32,7 +32,6 @@ I = {
  "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.6 7-12.5A7 7 0 0 0 5 9.5C5 14.4 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
  "clock": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  "cal": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
- "keypad": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><rect x="8.6" y="5" width="6.8" height="3.6" rx=".6"/><path d="M9.2 11.8h.01M12 11.8h.01M14.8 11.8h.01M9.2 15h.01M12 15h.01M14.8 15h.01M9.2 18.2h.01M12 18.2h.01M14.8 18.2h.01" stroke-linecap="round" stroke-width="2.2"/></svg>',
  "mobile": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/></svg>',
  "wifi": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.5 12a9.5 9.5 0 0 1 13 0M8.8 15.5a4.7 4.7 0 0 1 6.4 0"/><circle cx="12" cy="19" r=".8"/></svg>',
  "tool": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a5 5 0 0 0-6.8 6.8L3 18l3 3 4.7-4.7a5 5 0 0 0 6.8-6.8l-3 3-3-3 3-3Z"/></svg>',
@@ -246,6 +245,33 @@ else:
     FOLLOW_TEXT = "Aktuelle Angebote und Aktionen findest du auf unseren Seiten bei Facebook und Instagram."
     FOLLOW_CHANNEL_BTN = ""
 
+# Bildkarten im Abschnitt „Womit wir dir helfen“: Foto oben, darunter Überschrift, ein Satz, drei Stichpunkte.
+def photo_card(anchor, title, text, bullets, img, alt, size=(1000, 750)):
+    media = (f'<img src="assets/img/{img}" width="{size[0]}" height="{size[1]}" alt="{alt}" '
+             f'loading="lazy" decoding="async">')
+    items = "".join(f"<li>{b}</li>" for b in bullets)
+    return (f'          <article class="photo-card" id="{anchor}">{media}'
+            f'<div class="photo-body"><h3>{title}</h3><p>{text}</p><ul>{items}</ul></div></article>')
+
+PHOTO_CARDS = "\n".join([
+    photo_card("mobilfunk", "Mobilfunk &amp; Tarife",
+               "Telekom &amp; congstar Partner Shop – für Privat- und Geschäftskunden.",
+               ["Neuvertrag und Verlängerung", "Rufnummernmitnahme", "Smartphones und Zubehör"],
+               img="karte-mobilfunk.jpg", alt="Smartphone auf pink-violettem Hintergrund"),
+    photo_card("internet", "Internet, Telefonie &amp; TV",
+               "Wir prüfen, was an deiner Adresse geht, und richten alles ein.",
+               ["DSL und Glasfaser", "Router und WLAN", "TV – auch ohne Internetanschluss"],
+               img="karte-internet.jpg", alt="WLAN-Router auf einem Sideboard im Wohnzimmer"),
+    photo_card("service", "Service &amp; Einrichtung",
+               "Neues Gerät oder ein Handy, das nicht mehr will? Wir helfen weiter.",
+               ["Einrichtung und Datenumzug", "Zubehör, Hüllen und Schutzfolien", "Reparatur über Partnerwerkstatt"],
+               img="hero-zubehoer.jpg", alt="Zubehörwand im Laden mit Hüllen und Schutzfolien", size=(1600, 900)),
+    photo_card("senioren", "Seniorenprodukte",
+               "Einfach zu bedienen – und in Ruhe erklärt.",
+               ["Handys mit Notruffunktion", "Großtastentelefone", "Smartphone-Lernbücher"],
+               img="karte-senioren.jpg", alt="Großtastenhandy und Senioren-Smartphone mit großen Symbolen"),
+])
+
 INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">Dein Telekom Partner Shop in Gersfeld</p>
@@ -296,30 +322,15 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
       <section class="section" id="leistungen" aria-labelledby="leistungen-title">
         <div class="section-heading"><h2 id="leistungen-title">Womit wir dir helfen</h2></div>
         <div class="service-grid">
-          <a class="service-card" href="#mobilfunk">
-            <div class="service-icon" aria-hidden="true">{I["mobile"]}</div>
-            <h2>Mobilfunk</h2><p>Tarife &amp; Smartphones</p><span class="text-link">Entdecken ↗</span>
-          </a>
-          <a class="service-card" href="#internet">
-            <div class="service-icon" aria-hidden="true">{I["wifi"]}</div>
-            <h2>Internet &amp; Telefonie</h2><p>DSL, Glasfaser &amp; TV</p><span class="text-link">Entdecken ↗</span>
-          </a>
-          <a class="service-card" href="#service">
-            <div class="service-icon" aria-hidden="true">{I["tool"]}</div>
-            <h2>Service</h2><p>Einrichtung &amp; Hilfe</p><span class="text-link">Service ansehen ↗</span>
-          </a>
-          <a class="service-card" href="#senioren">
-            <div class="service-icon" aria-hidden="true">{I["keypad"]}</div>
-            <h2>Seniorenprodukte</h2><p>Einfach &amp; gut erklärt</p><span class="text-link">Entdecken ↗</span>
-          </a>
-          <a class="service-card wide" href="baumontage.html">
-            <div class="service-icon" aria-hidden="true">{I["helmet"]}</div>
-            <div><h2>Baumontage <span class="tag">Neu</span></h2><p>Glasfaser, Netzwerk, WLAN und Smart Home gleich beim Bau mitdenken – wir montieren vor Ort.</p></div>
+{PHOTO_CARDS}
+          <a class="service-card wide has-photo" href="baumontage.html">
+            <div class="wide-photo wide-photo-bau"><img src="assets/img/kachel-baumontage.jpg" width="538" height="347" alt="" loading="lazy" decoding="async"></div>
+            <div class="wide-body"><h2>Baumontage <span class="tag">Neu</span></h2><p>Glasfaser, Netzwerk, WLAN und Smart Home gleich beim Bau mitdenken – wir montieren vor Ort.</p></div>
             <span class="text-link">Mehr erfahren ↗</span>
           </a>
-          <a class="service-card wide" href="#termin">
-            <div class="service-icon" aria-hidden="true">{I["cal"]}</div>
-            <div><h2>Beratung</h2><p>Persönlich &amp; unkompliziert – mit Termin ohne Wartezeit.</p></div>
+          <a class="service-card wide has-photo" href="#termin">
+            <div class="wide-photo wide-photo-beratung"><img src="assets/img/kachel-beratung.jpg" width="549" height="256" alt="" loading="lazy" decoding="async"></div>
+            <div class="wide-body"><h2>Beratung</h2><p>Persönlich &amp; unkompliziert – mit Termin ohne Wartezeit.</p></div>
             <span class="text-link">Termin buchen ↗</span>
           </a>
         </div>
@@ -331,47 +342,6 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         <p>Seit 1994 ein Familienbetrieb in der Rhön. Wir hören zu, rechnen ehrlich vor und finden gemeinsam die Lösung, die wirklich zu dir passt – auch wenn es der kleinere Tarif ist.</p>
         <a class="text-link" href="#ueber-uns">Lerne MAMEI kennen ↗</a>
       </div></section>
-
-      <section class="section" aria-labelledby="details-title">
-        <div class="section-heading">
-          <h2 id="details-title">Das machen wir für dich</h2>
-          <p>Alles aus einer Hand, alles vor Ort. Wenn du dir nicht sicher bist, was du brauchst: Einfach vorbeikommen, wir finden es gemeinsam heraus.</p>
-        </div>
-        <div class="detail-grid">
-          <article class="detail-card" id="mobilfunk">
-            <div class="service-icon" aria-hidden="true">{I["mobile"]}</div>
-            <div>
-              <h3>Mobilfunk &amp; Tarife</h3>
-              <p>Als Telekom &amp; congstar Partner Shop beraten wir zu allen Tarifen von Telekom und congstar – für Privat- und Geschäftskunden.</p>
-              <ul><li>Neuvertrag und Vertragsverlängerung</li><li>Rufnummernmitnahme von anderen Anbietern</li><li>Tarifcheck für bestehende Verträge</li><li>Smartphones, Zubehör und Einrichtung vor Ort</li><li>Lösungen für Betriebe in der Region</li></ul>
-            </div>
-          </article>
-          <article class="detail-card" id="internet">
-            <div class="service-icon" aria-hidden="true">{I["wifi"]}</div>
-            <div>
-              <h3>Internet, Telefonie &amp; TV</h3>
-              <p>Wir prüfen, was an deiner Adresse verfügbar ist, kümmern uns um den Anschluss und richten Router und WLAN so ein, dass es im ganzen Haus funktioniert.</p>
-              <ul><li>Verfügbarkeitscheck für DSL und Glasfaser</li><li>Anschluss, Anbieterwechsel und Umzug</li><li>Router-Einrichtung und WLAN-Optimierung</li><li>TV – auch ohne Internetanschluss</li><li>Hilfe, wenn es mal nicht läuft</li></ul>
-            </div>
-          </article>
-          <article class="detail-card" id="service">
-            <div class="service-icon" aria-hidden="true">{I["tool"]}</div>
-            <div>
-              <h3>Service &amp; Einrichtung</h3>
-              <p>Neues Gerät, Datenumzug oder ein Handy, das nicht mehr will? Wir richten ein, helfen weiter und kümmern uns darum, wenn etwas repariert werden muss.</p>
-              <ul><li>Einrichtung neuer Geräte direkt im Laden</li><li>Datenübertragung vom alten aufs neue Gerät</li><li>Zubehör, Hüllen und Schutzfolien</li><li>Hilfe, wenn mit Handy oder Tarif etwas nicht stimmt</li><li>Reparaturen über unsere Partnerwerkstatt – wir schicken dein Gerät für dich ein</li></ul>
-            </div>
-          </article>
-          <article class="detail-card" id="senioren">
-            <div class="service-icon" aria-hidden="true">{I["keypad"]}</div>
-            <div>
-              <h3>Seniorenprodukte</h3>
-              <p>Technik, die einfach zu bedienen ist: große Tasten, klare Anzeige, Hilfe auf Knopfdruck. Wir nehmen uns Zeit und erklären alles in Ruhe.</p>
-              <ul><li>Handys mit Notruffunktion</li><li>Großtastentelefone für zu Hause</li><li>Smartphone-Lernbücher</li><li>Einrichtung und Einweisung im Laden</li></ul>
-            </div>
-          </article>
-        </div>
-      </section>
 
       <section class="section" id="services" aria-labelledby="services-title">
         <div class="section-heading">

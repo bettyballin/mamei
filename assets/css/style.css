@@ -164,6 +164,21 @@ address { font-style: normal; }
 .service-card.wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 18px; }
 .service-card.wide .service-icon { margin: 0; flex-shrink: 0; }
 .service-card.wide .text-link { margin: 0 0 0 auto; padding: 0; white-space: nowrap; }
+.service-card.wide.has-photo { padding: 0; gap: 0; align-items: stretch; overflow: hidden; }
+.wide-photo { position: relative; width: 230px; flex-shrink: 0; background: var(--accent-soft); }
+.wide-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wide-photo-bau img { object-position: 32% center; }
+.wide-photo-beratung img { object-position: 78% center; }
+.wide-body { padding: 24px 0 24px 24px; align-self: center; }
+.service-card.wide.has-photo .text-link { align-self: center; padding: 0 24px 0 16px; }
+.photo-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.photo-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-body { padding: 20px 22px 22px; }
+.photo-body h3 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.photo-body p { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
+.photo-body ul { margin-top: 12px; display: grid; gap: 6px; }
+.photo-body li { font-size: 14.5px; display: flex; gap: 10px; }
+.photo-body li::before { content: "✓"; color: var(--accent); font-weight: 800; flex-shrink: 0; }
 .tag { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; vertical-align: middle; }
 
 /* ---------- Indigo-Panel ---------- */
@@ -415,6 +430,10 @@ textarea { min-height: 110px; resize: vertical; }
   .service-grid { grid-template-columns: 1fr; gap: 10px; }
   .service-card.wide { grid-column: span 1; flex-direction: column; align-items: flex-start; }
   .service-card.wide .text-link { margin: 0; padding-top: 10px; }
+  .service-card.wide.has-photo { align-items: stretch; }
+  .wide-photo { width: 100%; aspect-ratio: 16 / 9; }
+  .wide-body { padding: 18px 20px 0; }
+  .service-card.wide.has-photo .text-link { align-self: flex-start; padding: 10px 20px 20px; }
   .service-card { min-height: 0; }
   .detail-card { grid-template-columns: 1fr; padding: 20px; }
   .price-card { padding: 20px; }

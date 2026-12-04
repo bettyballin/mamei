@@ -32,7 +32,7 @@
   if (!reduceMotion && "IntersectionObserver" in window) {
     var REVEAL = [
       [".section-heading, .about-panel, .follow-panel, .svc-list, .prose", ""],
-      [".service-card, .detail-card, .price-card, .step, .faq details, .contact-card", ""],
+      [".service-card, .photo-card, .detail-card, .price-card, .step, .faq details, .contact-card", ""],
       [".about-grid > .offer-image, .split > .panel-dark", "reveal-left"],
       [".about-grid > .about-copy, .split > .panel:not(.panel-dark)", "reveal-right"]
     ];
@@ -63,8 +63,12 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
 
     var vh = window.innerHeight;
+    // Sprungziel aus der Adresse (z. B. index.html#service) nicht verschieben – sonst landet der Sprung 28 px daneben.
+    var hashTarget = null;
+    try { if (location.hash.length > 1) hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
     REVEAL.forEach(function (group) {
       document.querySelectorAll(group[0]).forEach(function (el) {
+        if (hashTarget && el.contains(hashTarget)) return;
         if (el.classList.contains("reveal") || el.getBoundingClientRect().top < vh) return;
         el.classList.add("reveal");
         if (group[1]) el.classList.add(group[1]);
