@@ -6,7 +6,7 @@ Design auf Basis von Design 3 (hell) und Design 4 (dunkel), Schieferblau, Montse
 ## Struktur
 
 ```
-index.html          Startseite (Hero, Termin & Kontaktformular, Leistungen mit Bildkarten, Weitere Services, Ablauf, Über uns, FAQ, Kontakt, Folge uns)
+index.html          Startseite (Hero, Leistungen mit Bildkarten, Weitere Services, Termin & Kontaktformular, Ablauf, Über uns, FAQ, Kontakt, Folge uns)
 services.html       Services & Preise – derzeit ausgeblendet, wird nur mit `SERVICES_LIVE = True` gebaut (siehe unten)
 baumontage.html     Unterseite Baumontage mit Anfrageformular
 impressum.html      Impressum

@@ -302,23 +302,6 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         </nav>
       </section>
 
-      <section class="section" id="termin" aria-labelledby="termin-title">
-        <div class="split">
-          <div class="panel panel-dark">
-            <p class="eyebrow">Termin vereinbaren</p>
-            <h2 id="termin-title">Online buchen</h2>
-            <p>Wähle im Telekom-Buchungsportal einfach Tag und Uhrzeit. Für Beratungen zu Tarif, Internet oder TV.</p>
-            <a class="button button-primary button-light-on-dark" href="{BOOKING}" {EXT}>{I["cal"]} Jetzt online Termin buchen ↗</a>
-            <div class="contact-list">
-              <a href="tel:{PHONE_TEL}">{I["phone"]}<span>{PHONE_DISPLAY}<small>Telefonisch zu den Öffnungszeiten</small></span></a>
-              <a href="mailto:{MAIL}?subject=Terminanfrage">{I["mail"]}<span>{MAIL}<small>Wir antworten werktags</small></span></a>
-              <a href="#kontakt">{I["pin"]}<span>Ursinusstr. 13, 36129 Gersfeld<small>Oder einfach vorbeikommen</small></span></a>
-            </div>
-          </div>
-{form("termin", "Keinen passenden Slot gefunden oder ein anderes Anliegen? Schreibe uns deinen Terminwunsch oder dein Anliegen – wir rufen zurück.")}
-        </div>
-      </section>
-
       <section class="section" id="leistungen" aria-labelledby="leistungen-title">
         <div class="section-heading"><h2 id="leistungen-title">Womit wir dir helfen</h2></div>
         <div class="service-grid">
@@ -350,6 +333,23 @@ INDEX = f"""      <section class="hero" aria-labelledby="hero-title">
         </div>
         <ul class="svc-list"><li><strong>Datenübertragung aufs neue Smartphone</strong><span>Kontakte, Fotos und Videos, WhatsApp und weitere Apps, Google- oder iOS-Konto, verfügbare Software-Updates</span></li><li><strong>Smartphone-Ersteinrichtung</strong><span>Google- oder iOS-Konto, auf Wunsch WhatsApp und andere Apps, verfügbare Software-Updates</span></li><li><strong>Einrichtung Großtastenhandy</strong><span>SIM-Karte einlegen, Datum und Uhrzeit einstellen, auf Wunsch bis zu 5 Kontakte einspeichern</span></li><li><strong>SIM-Karte stanzen</strong><span>Auf Micro- oder Nano-SIM</span></li><li><strong>Ersatzkarte bei Verlust</strong><span>Wenn SIM-Karte oder Handy verloren gegangen sind</span></li><li><strong>Ersatzkarte bei Defekt</strong><span>Wenn die SIM-Karte plötzlich nicht mehr funktioniert</span></li><li><strong>PIN-/PUK-Abfrage</strong><span>Wenn du PIN oder PUK vergessen hast</span></li><li><strong>Prepaidkarte schalten oder reaktivieren</strong><span>Neue Karte freischalten oder eine alte wieder in Betrieb nehmen</span></li><li><strong>Kostenvoranschlag für die Versicherung</strong><span>Für die Schadensmeldung bei deiner Versicherung</span></li><li><strong>Vor-Ort-Service</strong><span>Wir kommen zu dir nach Hause – abgerechnet nach Zeit</span></li></ul>
         <p class="price-note">Was ein Service kostet, sagen wir dir vorher. Für Bestandskunden – Smartphone, Handy oder Vertrag bei uns gekauft – sind Einrichtung, Datenübertragung und SIM-Stanzen günstiger.</p>
+      </section>
+
+      <section class="section" id="termin" aria-labelledby="termin-title">
+        <div class="split">
+          <div class="panel panel-dark">
+            <p class="eyebrow">Termin vereinbaren</p>
+            <h2 id="termin-title">Online buchen</h2>
+            <p>Wähle im Telekom-Buchungsportal einfach Tag und Uhrzeit. Für Beratungen zu Tarif, Internet oder TV.</p>
+            <a class="button button-primary button-light-on-dark" href="{BOOKING}" {EXT}>{I["cal"]} Jetzt online Termin buchen ↗</a>
+            <div class="contact-list">
+              <a href="tel:{PHONE_TEL}">{I["phone"]}<span>{PHONE_DISPLAY}<small>Telefonisch zu den Öffnungszeiten</small></span></a>
+              <a href="mailto:{MAIL}?subject=Terminanfrage">{I["mail"]}<span>{MAIL}<small>Wir antworten werktags</small></span></a>
+              <a href="#kontakt">{I["pin"]}<span>Ursinusstr. 13, 36129 Gersfeld<small>Oder einfach vorbeikommen</small></span></a>
+            </div>
+          </div>
+{form("termin", "Keinen passenden Slot gefunden oder ein anderes Anliegen? Schreibe uns deinen Terminwunsch oder dein Anliegen – wir rufen zurück.")}
+        </div>
       </section>
 
       <section class="section" aria-labelledby="ablauf-title">
