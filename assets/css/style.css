@@ -389,6 +389,13 @@ textarea { min-height: 110px; resize: vertical; }
 @media (max-width: 1360px) {
   .header-phone { display: none; }
 }
+@media (min-width: 1041px) and (max-width: 1240px) {
+  /* Zwei Foto-Kacheln nebeneinander sind hier schmal: Link unter den Text statt daneben, sonst bleiben dem Text nur gut 100 px. */
+  .service-card.wide.has-photo { display: grid; grid-template-columns: 230px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; }
+  .service-card.wide.has-photo .wide-photo { grid-row: 1 / -1; width: auto; }
+  .service-card.wide.has-photo .wide-body { grid-area: 2 / 2; padding: 20px 24px 0; }
+  .service-card.wide.has-photo .text-link { grid-area: 3 / 2; justify-self: start; margin: 0; padding: 10px 24px 20px; }
+}
 @media (max-width: 1040px) {
   .desktop-nav { display: none; }
   .menu-toggle { display: grid; }
