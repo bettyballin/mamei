@@ -5,7 +5,7 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Header-Schatten + Lesefortschritt beim Scrollen ---------- */
+  /* ---------- Lesefortschritt beim Scrollen (Linie unter der Kopfzeile) ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
     var bar = document.createElement("div");
@@ -16,7 +16,6 @@
     var onScroll = function () {
       ticking = false;
       var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
-      header.classList.toggle("is-stuck", y > 8);
       bar.style.setProperty("--scroll", max > 0 ? Math.min(1, y / max).toFixed(4) : "0");
     };
     var requestTick = function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
@@ -28,17 +27,19 @@
   /* ---------- Einblenden beim Scrollen ----------
      Nur Elemente, die beim Laden unterhalb des sichtbaren Bereichs liegen, werden versteckt –
      so flackert nichts und der erste Bildschirm ist sofort da. Elemente, die gemeinsam
-     ins Bild kommen, erscheinen leicht versetzt nacheinander. */
+     ins Bild kommen, erscheinen leicht versetzt nacheinander.
+     Die randlosen Flächen selbst (dunkle Hälfte, farbige Bänder) bleiben stehen, nur ihr Inhalt
+     bewegt sich; das randlose Teamfoto blendet ohne Versatz ein. */
   if (!reduceMotion && "IntersectionObserver" in window) {
     var REVEAL = [
-      [".section-heading, .about-panel, .follow-panel, .svc-list, .prose", ""],
+      [".section-heading, .about-panel, .ablauf-title, .svc-list, .price-note, .about-copy, .follow-copy, .follow-actions", ""],
       [".service-card, .photo-card, .detail-card, .price-card, .step, .faq details, .contact-card", ""],
-      [".about-grid > .offer-image, .split > .panel-dark", "reveal-left"],
-      [".about-grid > .about-copy, .split > .panel:not(.panel-dark)", "reveal-right"]
+      [".split > .panel-dark > *, .split > form.panel", ""],
+      [".about-grid > .offer-image", "reveal-fade"]
     ];
     var STAGGER = 90, MAX_STAGGER = 4;
     var cleanup = function (el) {
-      el.classList.remove("reveal", "reveal-left", "reveal-right", "is-revealed");
+      el.classList.remove("reveal", "reveal-fade", "is-revealed");
       el.style.removeProperty("--reveal-delay");
     };
     var io = new IntersectionObserver(function (entries) {
@@ -76,6 +77,35 @@
       });
     });
   }
+
+  /* ---------- Sprungziele in Vollbild-Abschnitten ----------
+     Am Desktop zeigt die Startseite je Abschnitt genau einen Bildschirm (.screen im Stylesheet).
+     Liegt ein Sprungziel mitten in so einem Abschnitt (z. B. #internet in „Womit wir dir helfen“),
+     wird der ganze Abschnitt angefahren statt nur das Ziel – so steht wieder ein voller Bildschirm da. */
+  var fullScreens = window.matchMedia("(min-width: 1041px) and (min-height: 710px)") /* wie im Stylesheet */;
+  var screenFor = function (hash) {
+    if (!fullScreens.matches || !hash || hash.length < 2) return null;
+    var target = null;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) {}
+    var screen = target && target.closest ? target.closest(".screen") : null;
+    return screen && screen !== target ? screen : null;
+  };
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest ? e.target.closest("a[href*='#']") : null;
+    if (!link || link.target === "_blank" || link.pathname !== location.pathname || link.search !== location.search) return;
+    var screen = screenFor(link.hash);
+    if (!screen) return;
+    e.preventDefault();
+    history.pushState(null, "", link.hash);
+    screen.scrollIntoView();
+  });
+  var settleOnScreen = function () {
+    var screen = screenFor(location.hash);
+    if (screen) screen.scrollIntoView({ behavior: "instant" });
+  };
+  window.addEventListener("load", settleOnScreen);
+  window.addEventListener("hashchange", settleOnScreen);
 
   /* ---------- Hero-Slideshow: 3 Bilder, Überblendung alle 5 s ---------- */
   var slides = document.querySelector("[data-slideshow]");
