@@ -1,12 +1,13 @@
 # mamei.de – neue Website
 
 Statische Website für MAMEI Elektronik GmbH, Gersfeld. Kein CMS, keine Datenbank, keine externen Dienste.
-Aufbau: randlose Abschnitte mit feinen Linien statt Karten, Schieferblau, Plus Jakarta Sans. Einzige Karte mit runden Ecken: der Einstieg der Startseite (`.hero-card`).
+Design auf Basis von Design 3 (hell) und Design 4 (dunkel), Schieferblau, Montserrat.
+Ausnahme vom Karten-Aufbau: „Womit wir dir helfen“ auf der Startseite ist ein randloses weißes Band ohne Karten (`.band`) und am Desktop genau einen Bildschirm hoch (`.screen`, Fenster ab 1041 × 710 px); `main.js` fährt bei Sprungzielen darin den ganzen Abschnitt an.
 
 ## Struktur
 
 ```
-index.html          Startseite (Hero, Leistungen mit Fotos, Haltung + Ablauf, Weitere Services, Termin & Kontaktformular, Über uns, FAQ, Kontakt + Folge uns)
+index.html          Startseite (Hero, Leistungen mit Bildkarten, Weitere Services, Termin & Kontaktformular, Ablauf, Über uns, FAQ, Kontakt, Folge uns)
 services.html       Services & Preise – derzeit ausgeblendet, wird nur mit `SERVICES_LIVE = True` gebaut (siehe unten)
 baumontage.html     Unterseite Baumontage mit Anfrageformular
 impressum.html      Impressum
@@ -17,7 +18,7 @@ kontakt.php         Formularhandler (sendet Anfragen per E-Mail)
 .htaccess           HTTPS-Zwang, Weiterleitungen alter Shop-URLs, Sicherheits-Header, Caching
 robots.txt, sitemap.xml
 assets/css/style.css    Stylesheet
-assets/js/main.js       Menü, Einblendungen, Sprungziele, Öffnungsstatus, Formularprüfung
+assets/js/main.js       Menü, Öffnungsstatus, Formularprüfung
 assets/fonts/           Plus Jakarta Sans (variable WOFF2, lokal, OFL-Lizenz)
 assets/img/             Bilder, Favicons, OG-Bild
 ```
@@ -33,19 +34,6 @@ assets/img/             Bilder, Favicons, OG-Bild
 5. Formulare testen: Kontaktformular (Startseite) und Baumontage-Anfrage einmal absenden, Mail muss bei info@ ankommen.
 6. Das Log `kontakt.log` (nur Zeitstempel und Status, keine Inhalte) wird per .htaccess vor Zugriff geschützt.
    Wer kein Log will: in `kontakt.php` `$LOG_DATEI = '';` setzen.
-
-## Aufbau der Startseite: ein Abschnitt = ein Bildschirm
-
-Am Desktop (Fenster ab 1041 px Breite und 710 px Höhe) ist jeder Abschnitt der Startseite genau einen Bildschirm hoch –
-dafür sorgt die Klasse `screen` in `build.py` bzw. `.screen` im Stylesheet. Kontakt, „Folge uns“ und die Fußzeile bilden
-zusammen den letzten Bildschirm (`.screen-end`). Auf Tablet und Handy sind die Abschnitte so hoch wie ihr Inhalt.
-
-- Die Höhe von Kopf- und Fußzeile steht als `--hh` und `--fh` oben in `assets/css/style.css`. Wer dort etwas ändert
-  (z. B. eine zusätzliche Zeile in der Fußzeile), passt die Werte an – sonst stimmt der letzte Bildschirm nicht mehr.
-- Ab 1100 px Abschnittshöhe (sehr große Monitore) wachsen die Abschnitte nicht weiter mit.
-- Kommt in einem Abschnitt viel Inhalt dazu, wird er einfach höher als der Bildschirm – es bricht nichts.
-- Liegt ein Sprungziel mitten in einem Abschnitt (z. B. `#internet`), fährt `main.js` am Desktop den ganzen Abschnitt an.
-- „Weitere Services“: Einträge stehen in `build.py` unter `MORE_SERVICES`; die zweispaltige Aufteilung ergibt sich daraus.
 
 ## Farben
 

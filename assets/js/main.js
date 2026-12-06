@@ -5,7 +5,7 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Lesefortschritt beim Scrollen (Linie unter der Kopfzeile) ---------- */
+  /* ---------- Header-Schatten + Lesefortschritt beim Scrollen ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
     var bar = document.createElement("div");
@@ -16,6 +16,7 @@
     var onScroll = function () {
       ticking = false;
       var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle("is-stuck", y > 8);
       bar.style.setProperty("--scroll", max > 0 ? Math.min(1, y / max).toFixed(4) : "0");
     };
     var requestTick = function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
@@ -27,19 +28,17 @@
   /* ---------- Einblenden beim Scrollen ----------
      Nur Elemente, die beim Laden unterhalb des sichtbaren Bereichs liegen, werden versteckt –
      so flackert nichts und der erste Bildschirm ist sofort da. Elemente, die gemeinsam
-     ins Bild kommen, erscheinen leicht versetzt nacheinander.
-     Die randlosen Flächen selbst (dunkle Hälfte, farbige Bänder) bleiben stehen, nur ihr Inhalt
-     bewegt sich; das randlose Teamfoto blendet ohne Versatz ein. */
+     ins Bild kommen, erscheinen leicht versetzt nacheinander. */
   if (!reduceMotion && "IntersectionObserver" in window) {
     var REVEAL = [
-      [".section-heading, .about-panel, .ablauf-title, .svc-list, .price-note, .about-copy, .follow-copy, .follow-actions", ""],
+      [".section-heading, .about-panel, .follow-panel, .svc-list, .prose", ""],
       [".service-card, .photo-card, .detail-card, .price-card, .step, .faq details, .contact-card", ""],
-      [".split > .panel-dark > *, .split > form.panel", ""],
-      [".about-grid > .offer-image", "reveal-fade"]
+      [".about-grid > .offer-image, .split > .panel-dark", "reveal-left"],
+      [".about-grid > .about-copy, .split > .panel:not(.panel-dark)", "reveal-right"]
     ];
     var STAGGER = 90, MAX_STAGGER = 4;
     var cleanup = function (el) {
-      el.classList.remove("reveal", "reveal-fade", "is-revealed");
+      el.classList.remove("reveal", "reveal-left", "reveal-right", "is-revealed");
       el.style.removeProperty("--reveal-delay");
     };
     var io = new IntersectionObserver(function (entries) {
@@ -79,9 +78,9 @@
   }
 
   /* ---------- Sprungziele in Vollbild-Abschnitten ----------
-     Am Desktop zeigt die Startseite je Abschnitt genau einen Bildschirm (.screen im Stylesheet).
-     Liegt ein Sprungziel mitten in so einem Abschnitt (z. B. #internet in „Womit wir dir helfen“),
-     wird der ganze Abschnitt angefahren statt nur das Ziel – so steht wieder ein voller Bildschirm da. */
+     Am Desktop ist „Womit wir dir helfen“ genau einen Bildschirm hoch (.screen im Stylesheet).
+     Liegt ein Sprungziel mitten in diesem Abschnitt (z. B. #internet), wird der ganze Abschnitt
+     angefahren statt nur das Ziel – so steht wieder ein voller Bildschirm da. */
   var fullScreens = window.matchMedia("(min-width: 1041px) and (min-height: 710px)") /* wie im Stylesheet */;
   var screenFor = function (hash) {
     if (!fullScreens.matches || !hash || hash.length < 2) return null;
