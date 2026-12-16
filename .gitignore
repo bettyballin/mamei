@@ -1,0 +1,9 @@
+# Arbeitsdateien, die nicht ins Repository gehören
+.DS_Store
+upload/
+mamei-upload.zip
+kontakt.log
+# E-Mail-Sicherung / Kontenliste (privat)
+email/
+email 2/
+email.zip

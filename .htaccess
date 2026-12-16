@@ -1,0 +1,63 @@
+# mamei.de – Server-Einstellungen für All-Inkl (Apache)
+# Wird zusammen mit der Website ins Hauptverzeichnis der Domain hochgeladen (versteckte Datei!).
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS erzwingen und www.mamei.de auf mamei.de umleiten (eine Adresse für Google und Besucher)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://mamei.de%{REQUEST_URI} [R=301,L]
+
+  # /index.html → / (keine doppelte Startseite)
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # ---- Alte Adressen des Brodos-Shops ----
+  # Services & Preise ist noch ausgeblendet → vorerst auf die Startseite (siehe README)
+  RewriteRule ^services/?$ / [R=301,L]
+  # Weitere alte Adressen hier eintragen, sobald die Liste da ist, z. B.:
+  # RewriteRule ^kontakt/?$ /#kontakt [R=301,NE,L]
+  # RewriteRule ^impressum/?$ /impressum.html [R=301,L]
+  # RewriteRule ^datenschutz/?$ /datenschutz.html [R=301,L]
+</IfModule>
+
+# Interne Dateien nicht ausliefern (Formular-Log, Arbeitsdateien – falls sie doch hochgeladen werden)
+<FilesMatch "(^\.|\.(log|py|md|txt|docx|zip)$)">
+  Require all denied
+</FilesMatch>
+<Files "robots.txt">
+  Require all granted
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Nur eigene Dateien; Inline-Styles erlaubt (eine Liste setzt ihre Zeilenzahl per style-Attribut)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+  # Erst einkommentieren, wenn das SSL-Zertifikat aktiv ist und https://mamei.de fehlerfrei lädt:
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>

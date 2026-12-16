@@ -24,8 +24,15 @@ assets/img/             Bilder, Favicons, OG-Bild
 
 ## Deployment auf All-Inkl
 
+Hochgeladen wird nur, was der Server braucht: `python3 build.py`, dann den Ordner `upload/` bzw. `mamei-upload.zip`
+neu erzeugen (HTML-Seiten, `kontakt.php`, `robots.txt`, `sitemap.xml`, `.htaccess`, `assets/`). Nicht hochladen:
+`build.py`, `README.md`, `Unser Service.docx`, `.git`, die `email`-Ordner.
+
+**Achtung beim Domain-Umzug von Brodos:** Mit dem Umzug löscht Brodos alle Postfächer der Domain endgültig.
+Vorher alle E-Mails sichern, die Postfächer bei All-Inkl neu anlegen und erst dann den Auth-Code bei All-Inkl eingeben.
+
 1. Im KAS unter „Domain“ für mamei.de den Pfad auf das Verzeichnis setzen, in das diese Dateien hochgeladen werden.
-2. Alle Dateien per SFTP hochladen, **inklusive `.htaccess`** (versteckte Datei).
+2. Den Inhalt von `upload/` per SFTP hochladen, **inklusive `.htaccess`** (versteckte Datei).
 3. Let's-Encrypt-Zertifikat im KAS aktivieren. Danach in `.htaccess` die HSTS-Zeile einkommentieren.
 4. Postfach anlegen oder prüfen: `kontakt.php` sendet von `website@mamei.de`. Entweder dieses Postfach anlegen
    (kann eine reine Weiterleitung sein) oder `$ABSENDER` in `kontakt.php` auf `info@mamei.de` ändern.
