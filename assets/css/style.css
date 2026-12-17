@@ -192,13 +192,13 @@ address { font-style: normal; }
 .photo-body ul { margin-top: 12px; display: grid; gap: 6px; }
 .photo-body li { font-size: 14.5px; display: flex; gap: 10px; }
 .photo-body li::before { content: "✓"; color: var(--accent); font-weight: 800; flex-shrink: 0; }
-/* Zeilen unter den Fotos (Baumontage, Beratung): kleines Foto, Text, Link */
-.service-card { grid-column: span 2; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: 0 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+/* Zeilen unter den Fotos (Baumontage, Beratung): Foto, Text, Link */
+.service-card { grid-column: span 2; display: grid; grid-template-columns: 230px minmax(0, 1fr) auto; align-items: center; gap: 0 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 .service-card h2 { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
 .service-card p { margin-top: 6px; color: var(--muted); font-size: 14px; }
 .service-card .text-link { white-space: nowrap; }
 .service-card:hover .text-link { color: var(--accent-dark); }
-.wide-photo { position: relative; height: 92px; border-radius: var(--radius); overflow: hidden; background: var(--accent-soft); }
+.wide-photo { position: relative; height: 190px; border-radius: var(--radius); overflow: hidden; background: var(--accent-soft); }
 .wide-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .service-card:hover .wide-photo img { transform: scale(1.04); }
 .wide-photo-bau img { object-position: 32% center; }
@@ -441,7 +441,8 @@ textarea { min-height: 110px; resize: vertical; }
   .panel-dark { margin: 40px 0 40px var(--gut-half); padding: 56px; border-radius: var(--radius-box); }
   .follow-panel { margin: 0 var(--gut) 24px; padding: 36px 48px; border-radius: var(--radius-box); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 18px 40px rgba(31, 39, 66, .22); }
   /* Fußzeile in zwei Zeilen: links Name/Adresse und Links, rechts Social-Symbole und Copyright */
-  .site-footer { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; }
+  /* rechts mindestens 96 px frei: dort schwebt der WhatsApp-Button */
+  .site-footer { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; padding-right: max(var(--gut), 96px); }
   .footer-bottom { display: contents; }
   .site-footer > div:first-child { grid-column: 1; grid-row: 1; }
   .footer-links { grid-column: 1; grid-row: 2; }
@@ -463,6 +464,9 @@ textarea { min-height: 110px; resize: vertical; }
   /* Kontakt + „Folge uns“ + Fußzeile ergeben zusammen den letzten Bildschirm */
   .screen-end { display: flex; flex-direction: column; min-height: min(100vh - var(--hh) - var(--fh), 1100px - var(--fh)); }
   .screen-end > #kontakt { flex: 1; align-content: center; padding-top: 40px; padding-bottom: 40px; }
+  /* „Womit wir dir helfen“: Fotos oben etwas flacher, damit die großen Fotos bei Baumontage/Beratung mit auf den Bildschirm passen */
+  #leistungen .photo-card img { aspect-ratio: 16 / 9; }
+  #leistungen.section { padding-top: 48px; padding-bottom: 48px; }
 }
 @media (min-width: 1041px) and (min-height: 710px) and (max-height: 860px) {
   /* Niedrige Browserfenster (Laptops, 125-%-Skalierung): enger setzen, damit jeder Abschnitt auf einen Bildschirm passt */
@@ -480,10 +484,12 @@ textarea { min-height: 110px; resize: vertical; }
   .hero-actions { margin-top: 22px; }
   .hero-services { padding-top: 20px; }
   .service-grid { row-gap: 22px; }
-  .photo-card img { aspect-ratio: 16 / 9; }
   .photo-body ul { margin-top: 8px; gap: 4px; }
   .service-card { padding-top: 18px; }
-  .wide-photo { height: 76px; }
+  .wide-photo { height: clamp(120px, 100vh - 600px, 190px); }
+  #leistungen.section { padding-top: 28px; padding-bottom: 28px; }
+  #leistungen .photo-card img { aspect-ratio: 2 / 1; }
+  #leistungen .photo-body { padding-top: 12px; }
   .panel { padding-top: 16px; padding-bottom: 16px; }
   .about-copy { padding-top: 28px; padding-bottom: 28px; }
   form { gap: 9px; }
@@ -519,7 +525,7 @@ textarea { min-height: 110px; resize: vertical; }
 }
 @media (min-width: 1041px) and (max-width: 1240px), (max-width: 640px) {
   /* Schmale Zeilen-Kacheln: Link unter den Text statt daneben */
-  .service-card { grid-template-columns: 150px minmax(0, 1fr); }
+  .service-card { grid-template-columns: 230px minmax(0, 1fr); }
   .service-card .wide-photo { grid-row: 1 / span 2; }
   .service-card .wide-body { align-self: end; }
   .service-card .text-link { grid-column: 2; align-self: start; justify-self: start; margin-top: 8px; }
@@ -571,8 +577,11 @@ textarea { min-height: 110px; resize: vertical; }
   .hero-service-icon svg { width: 27px; height: 27px; }
   .hero-sub { padding-top: 36px; padding-bottom: 40px; }
   .service-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .service-card { grid-column: span 1; grid-template-columns: 110px minmax(0, 1fr); gap: 0 16px; }
-  .wide-photo { height: 80px; }
+  /* Handy: Foto in voller Breite über dem Text */
+  .service-card { grid-column: span 1; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .service-card .wide-photo { grid-row: auto; height: auto; aspect-ratio: 16 / 9; margin-bottom: 16px; }
+  .service-card .wide-body { align-self: start; }
+  .service-card .text-link { grid-column: 1; }
   .about-panel p:not(.eyebrow) { font-size: 16.5px; }
   .step { grid-template-columns: 44px minmax(0, 1fr); padding: 20px 0; }
   .step-num { font-size: 30px; }
