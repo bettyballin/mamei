@@ -517,11 +517,13 @@ textarea { min-height: 110px; resize: vertical; }
 @media (min-width: 1041px) and (max-width: 1240px) {
   /* Abstand zur Mittelnaht der zweigeteilten Abschnitte etwas kleiner */
   .panel-dark { padding-right: 40px; }
-  /* „Folge uns“: Text links, Buttons rechts in zwei Reihen (WhatsApp oben, Facebook/Instagram darunter) */
+  form.panel, .about-copy { padding-left: 40px; }
+}
+@media (min-width: 1041px) and (max-width: 1320px) {
+  /* „Folge uns“: Text links, Buttons rechts in zwei Reihen (WhatsApp oben, Facebook/Instagram darunter) – so bleibt die Überschrift einzeilig */
   .follow-panel { display: grid; grid-template-columns: minmax(0, 1fr) 360px; padding-left: 36px; padding-right: 36px; column-gap: 32px; }
   .follow-actions .button { flex: 1 1 140px; }
   .follow-actions .button-primary { flex-basis: 100%; }
-  form.panel, .about-copy { padding-left: 40px; }
 }
 @media (min-width: 1041px) and (max-width: 1240px), (max-width: 640px) {
   /* Schmale Zeilen-Kacheln: Link unter den Text statt daneben */
