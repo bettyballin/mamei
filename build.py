@@ -93,9 +93,9 @@ def header(current=""):
           <span class="brand-subtitle">Handy · Tarife · Service</span>
         </span>
       </a>
-      <div class="partner-badge" title="Offizieller Telekom Partner Shop">
+      <div class="partner-badge" title="MAMEI Elektronik – Telekom Partner in Gersfeld">
         <img src="assets/img/telekom-partner.png" width="44" height="44" alt="Telekom Partner">
-        <span>Telekom<br>Partner Shop</span>
+        <span>Telekom<br>Partner</span>
       </div>
       <nav class="desktop-nav" aria-label="Hauptnavigation">
         {nav("index.html#mobilfunk", "Mobilfunk", "mobilfunk")}
@@ -132,7 +132,7 @@ def footer():
 
   <footer class="site-footer">
     <div>
-      <strong>MAMEI Elektronik GmbH · Telekom Partner Shop Gersfeld</strong>
+      <strong>MAMEI Elektronik GmbH · Telekom Partner in Gersfeld</strong>
       <address>Ursinusstr. 13, 36129 Gersfeld (Rhön) · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · <a href="{WHATSAPP}" {EXT}>WhatsApp</a> · <a href="mailto:{MAIL}">{MAIL}</a></address>
     </div>
     <div class="footer-bottom">
@@ -217,7 +217,7 @@ def form(kind, note):
 LD = """  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ElectronicsStore","@id":"https://mamei.de/#store","name":"MAMEI Elektronik GmbH","url":"https://mamei.de/",
    "image":"https://mamei.de/assets/img/team.jpg","logo":"https://mamei.de/assets/img/mamei-maennchen.png","telephone":"+49 6654 918600","email":"info@mamei.de","foundingDate":"1994",
-   "description":"Telekom Partner Shop in Gersfeld (Rhön): Mobilfunk, Internet & TV, Seniorenprodukte und Baumontage. Persönliche Beratung seit 1994.",
+   "description":"MAMEI Elektronik, Telekom Partner in Gersfeld (Rhön): Mobilfunk, Internet & TV, Seniorenprodukte und Baumontage. Persönliche Beratung seit 1994.",
    "address":{"@type":"PostalAddress","streetAddress":"Ursinusstr. 13","postalCode":"36129","addressLocality":"Gersfeld (Rhön)","addressRegion":"Hessen","addressCountry":"DE"},
    "openingHoursSpecification":[
      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Friday"],"opens":"10:00","closes":"12:00"},
@@ -255,7 +255,7 @@ def photo_card(anchor, title, text, bullets, img, alt, size=(1000, 750)):
 
 PHOTO_CARDS = "\n".join([
     photo_card("mobilfunk", "Mobilfunk &amp; Tarife",
-               "Telekom &amp; congstar Partner Shop – für Privat- und Geschäftskunden.",
+               "Tarife von Telekom und congstar – für Privat- und Geschäftskunden.",
                ["Neuvertrag und Verlängerung", "Rufnummernmitnahme", "Smartphones und Zubehör"],
                img="karte-mobilfunk.jpg", alt="Smartphone auf pink-violettem Hintergrund"),
     photo_card("internet", "Internet, Telefonie &amp; TV",
@@ -302,7 +302,7 @@ MORE_SERVICES_ROWS = (len(MORE_SERVICES) + 1) // 2
 INDEX = f"""      <section class="hero hero-home screen" aria-labelledby="hero-title">
         <div class="hero-card">
           <div class="hero-text">
-            <p class="eyebrow">Dein Telekom Partner Shop in Gersfeld</p>
+            <p class="eyebrow">MAMEI Elektronik · Telekom Partner in Gersfeld</p>
             <h1 id="hero-title">Handys, Tarife und persönliche Beratung <span class="highlight">– direkt vor Ort.</span></h1>
             <p class="hero-copy">Wir nehmen uns Zeit für dich. Persönliche Beratung und zuverlässiger Service ohne Wartezeit - bei MAMEI Elektronik in Gersfeld.</p>
             <div class="hero-actions">
@@ -397,11 +397,11 @@ INDEX = f"""      <section class="hero hero-home screen" aria-labelledby="hero-t
           <div class="about-copy">
             <p class="eyebrow">Über uns</p>
             <h2 id="ueber-title">Das Team hinter MAMEI.</h2>
-            <p>MAMEI Elektronik gibt es seit 1994 in Gersfeld. Was als kleines Fachgeschäft begann, ist heute der Telekom Partner Shop für die Rhön – geführt von Vanessa und Markus Meiß, mit einem Team, das viele Kunden seit Jahren kennt.</p>
+            <p>MAMEI Elektronik gibt es seit 1994. Was als kleines Fachgeschäft begann, ist heute Telekom Partner in Gersfeld – geführt von Vanessa und Markus Meiß, mit einem Team, das viele Kunden seit Jahren kennt.</p>
             <p>Wir glauben, dass Technik dann gut ist, wenn sie einfach funktioniert. Deshalb nehmen wir uns Zeit, erklären so lange, bis es passt, und sind auch nach dem Kauf noch da. Kein Callcenter – sondern Menschen, die man in Gersfeld auf der Straße trifft.</p>
             <div class="facts">
               <div class="fact"><strong>1994</strong><span>gegründet, Familienbetrieb</span></div>
-              <div class="fact"><strong>Telekom</strong><span>Partner Shop vor Ort</span></div>
+              <div class="fact"><strong>Telekom</strong><span>Partner in Gersfeld</span></div>
               <div class="fact"><strong>Rhön</strong><span>zuhause in Gersfeld</span></div>
             </div>
           </div>
@@ -694,8 +694,8 @@ def page(fname, title, desc, body, current="", extra="", noindex=False):
         f.write(html)
     print("wrote", fname, len(html))
 
-page("index.html", "MAMEI Elektronik – Handys, Tarife & Beratung | Telekom Partner Shop Gersfeld",
-     "Mobilfunk, Internet & TV, Seniorenprodukte und Baumontage in Gersfeld (Rhön). Persönliche Beratung seit 1994 – Telekom Partner Shop.",
+page("index.html", "MAMEI Elektronik – Telekom Partner in Gersfeld | Handys, Tarife & Beratung",
+     "Mobilfunk, Internet & TV, Seniorenprodukte und Baumontage in Gersfeld (Rhön). Persönliche Beratung seit 1994 bei MAMEI Elektronik, Telekom Partner in Gersfeld.",
      INDEX, extra=LD)
 page("baumontage.html", "Baumontage in der Rhön – Glasfaser, Netzwerk, Sat & Smart Home | MAMEI Elektronik",
      "Baumontage von MAMEI Elektronik Gersfeld: Glasfaser im Gebäude, Netzwerkverkabelung, WLAN, Sat-Technik und Smart-Home-Vorbereitung für Neubau und Sanierung.",
