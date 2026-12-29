@@ -114,14 +114,13 @@ address { font-style: normal; }
 .header-inner { min-height: var(--hh); display: flex; align-items: center; gap: 22px; }
 .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .header-mascot { width: 50px; height: 50px; object-fit: contain; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+/* Logo-Block: Name links, Telekom-Partnerlabel direkt daneben über dem Wort „Service“, Unterzeile über die ganze Breite */
+.brand-text { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 10px; line-height: 1.05; }
 .brand-name { white-space: nowrap; display: flex; flex-direction: column; font-size: 19px; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; color: var(--accent-deep); }
 .brand-name span { color: var(--accent); }
-.brand-subtitle { margin-top: 5px; font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-/* Telekom-Vorgabe: Partnerlabel unverändert (eckig), ohne Trennstrich direkt neben dem Logo */
-.partner-badge { display: flex; align-items: center; margin-left: -8px; flex-shrink: 0; }
-.partner-badge span { display: none; } /* Schriftzug steht schon im Label */
-.partner-badge img { width: 44px; height: 44px; border-radius: 0; }
+.brand-subtitle { grid-column: 1 / -1; margin-top: 5px; font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+/* Telekom-Vorgabe: Partnerlabel unverändert (eckig), ohne Trennstrich direkt am Logo */
+.brand-telekom { justify-self: end; width: 38px; height: 38px; border-radius: 0; }
 .desktop-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .desktop-nav a { padding: 10px 12px; border-radius: var(--radius); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s; }
 .desktop-nav a:hover, .desktop-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
@@ -561,8 +560,8 @@ textarea { min-height: 110px; resize: vertical; }
   .header-mascot { width: 42px; height: 42px; }
   .brand-name { font-size: 16px; }
   .brand-subtitle { font-size: 8px; letter-spacing: .12em; }
-  .partner-badge { margin-left: 0; }
-  .partner-badge img { width: 40px; height: 40px; }
+  .brand-text { column-gap: 6px; }
+  .brand-telekom { width: 32px; height: 32px; }
   .header-actions .button { display: none; }
   .section:not(.flush) { padding-top: 44px; padding-bottom: 44px; }
   .section-heading { margin-bottom: 24px; }
