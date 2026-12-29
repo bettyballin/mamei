@@ -265,8 +265,9 @@ address { font-style: normal; }
 .panel-dark p { color: var(--on-dark); font-size: 17px; max-width: 460px; }
 .panel-dark .button-light-on-dark { margin-top: 22px; background: #fff; color: var(--accent-dark); }
 .panel-dark .button-light-on-dark:hover { background: var(--accent-soft); }
-.contact-list { width: 100%; display: grid; margin-top: 30px; }
-.contact-list a { display: flex; align-items: center; gap: 14px; padding: 14px 0; font-size: 15px; font-weight: 700; transition: color .2s; }
+/* Trennlinien nur über die halbe Breite (als Hintergrund gezeichnet; der durchsichtige Rahmen hält die Höhe) */
+.contact-list { --half-line: linear-gradient(var(--line-dark), var(--line-dark)); width: 100%; display: grid; margin-top: 36px; border-bottom: 1px solid transparent; background: var(--half-line) left bottom / 50% 1px no-repeat; background-origin: border-box; }
+.contact-list a { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid transparent; background: var(--half-line) left top / 50% 1px no-repeat; background-origin: border-box; font-size: 15px; font-weight: 700; transition: color .2s; }
 .contact-list a:hover { color: var(--on-dark-soft); }
 .contact-list svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .contact-list small { display: block; font-weight: 400; color: #c3cbe0; font-size: 12.5px; }
